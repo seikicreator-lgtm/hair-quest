@@ -172,7 +172,7 @@
       <div class="min-w-0 flex-1">
         <img id="sidebar-logo-img" src="" alt="メインロゴ" class="hidden max-h-9 max-w-full object-contain mb-0.5" />
         <h1 id="sidebar-salon-name" class="font-pixel text-lg text-amber-400 leading-tight truncate">HAIR QUEST</h1>
-        <p class="text-[11px] text-slate-400">異世界美容師ギルド <span class="text-amber-400/80 font-pixel">v1.3</span></p>
+        <p class="text-[11px] text-slate-400">異世界美容師ギルド <span class="text-amber-400/80 font-pixel">v1.4</span></p>
       </div>
     </div>
 
@@ -777,7 +777,7 @@
         <!-- WORLD CONFIG -->
         <div class="rpg-window-gold p-4 space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
-            <h3 class="font-pixel text-base text-amber-400">WORLD CONFIG（見た目カスタマイズ） <span class="text-xs text-slate-400 font-normal">v1.3</span></h3>
+            <h3 class="font-pixel text-base text-amber-400">WORLD CONFIG（見た目カスタマイズ） <span class="text-xs text-slate-400 font-normal">v1.4</span></h3>
             <span class="text-[11px] text-slate-400">※ 設定変更は顧客・売上データに影響しません</span>
           </div>
 
@@ -1051,7 +1051,7 @@
 
   <!-- Reservation Create/Edit Modal -->
   <div id="modal-reservation" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-2 sm:p-3">
-    <div class="cream-card w-full max-w-2xl max-h-[92vh] overflow-y-auto p-4 space-y-3">
+    <div class="cream-card w-full max-w-2xl max-h-[92vh] overflow-y-auto overflow-x-hidden p-3.5 sm:p-4 space-y-3">
       <div class="flex items-center justify-between border-b-2 border-[#d6c7b2] pb-2">
         <h3 id="modal-res-title" class="font-pixel text-lg text-[#2a2018]">予約を登録</h3>
         <button onclick="closeModal('modal-reservation')" class="text-stone-500 hover:text-stone-800"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -1149,8 +1149,8 @@
   </div>
 
   <!-- Customer Create/Edit Modal -->
-  <div id="modal-customer" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-3">
-    <div class="cream-card w-full max-w-lg max-h-[90vh] overflow-y-auto p-4 space-y-3">
+  <div id="modal-customer" class="hidden fixed inset-0 bg-black/75 z-[55] flex items-center justify-center p-2 sm:p-3">
+    <div class="cream-card w-full max-w-lg max-h-[90vh] overflow-y-auto overflow-x-hidden p-4 space-y-3">
       <div class="flex items-center justify-between border-b-2 border-[#d6c7b2] pb-2">
         <h3 id="modal-customer-title" class="font-pixel text-lg text-[#2a2018]">新規カルテ登録</h3>
         <button onclick="closeModal('modal-customer')" class="text-stone-500 hover:text-stone-800"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -1212,16 +1212,16 @@
 
       <div class="space-y-3 text-sm">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
+          <div class="min-w-0">
             <label class="block text-xs font-bold text-stone-700 mb-1">施術日時 <span class="text-rose-600">*必須</span></label>
-            <input id="sf-date" type="datetime-local" onchange="onSaleFormChange()" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded" />
+            <input id="sf-date" type="datetime-local" onchange="onSaleFormChange()" class="w-full min-w-0 max-w-full box-border px-2.5 py-2 bg-white border-2 border-[#8c7355] rounded text-sm" />
           </div>
-          <div>
-            <div class="flex items-center justify-between mb-1">
+          <div class="min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-1">
               <label class="text-xs font-bold text-stone-700">顧客選択 <span class="text-rose-600">*必須</span></label>
-              <button type="button" onclick="openQuickCustomerFromSale()" class="text-xs font-bold text-emerald-700 hover:underline">＋新規顧客</button>
+              <button type="button" onclick="openQuickCustomerFromSale()" class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-300 text-xs font-bold text-emerald-800 hover:bg-emerald-100 shrink-0">＋新規顧客</button>
             </div>
-            <select id="sf-customer" onchange="onSaleCustomerSelected()" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded"></select>
+            <select id="sf-customer" onchange="onSaleCustomerSelected()" class="w-full min-w-0 px-3 py-2 bg-white border-2 border-[#8c7355] rounded"></select>
           </div>
         </div>
 
