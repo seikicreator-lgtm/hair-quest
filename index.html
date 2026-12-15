@@ -172,7 +172,7 @@
       <div class="min-w-0 flex-1">
         <img id="sidebar-logo-img" src="" alt="メインロゴ" class="hidden max-h-9 max-w-full object-contain mb-0.5" />
         <h1 id="sidebar-salon-name" class="font-pixel text-lg text-amber-400 leading-tight truncate">HAIR QUEST</h1>
-        <p class="text-[11px] text-slate-400">異世界美容師ギルド <span class="text-amber-400/80 font-pixel">v1.8</span></p>
+        <p class="text-[11px] text-slate-400">異世界美容師ギルド <span class="text-amber-400/80 font-pixel">v1.11</span></p>
       </div>
     </div>
 
@@ -778,7 +778,7 @@
         <!-- WORLD CONFIG -->
         <div class="rpg-window-gold p-4 space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
-            <h3 class="font-pixel text-base text-amber-400">WORLD CONFIG（見た目カスタマイズ） <span class="text-xs text-slate-400 font-normal">v1.8</span></h3>
+            <h3 class="font-pixel text-base text-amber-400">WORLD CONFIG（見た目カスタマイズ） <span class="text-xs text-slate-400 font-normal">v1.11</span></h3>
             <span class="text-[11px] text-slate-400">※ 設定変更は顧客・売上データに影響しません</span>
           </div>
 
@@ -962,7 +962,7 @@
               <label class="block text-xs font-bold text-stone-600 mb-1">月間売上目標（円）</label>
               <input id="set-monthly-goal" type="number" step="10000" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded text-sm tabular-nums" />
             </div>
-            <div class="grid grid-cols-2 gap-2">
+            <div class="grid grid-cols-3 gap-2">
               <div>
                 <label class="block text-xs font-bold text-stone-600 mb-1">営業開始</label>
                 <input id="set-open-time" type="time" class="w-full px-2 py-2 bg-white border-2 border-[#8c7355] rounded text-xs" />
@@ -970,6 +970,14 @@
               <div>
                 <label class="block text-xs font-bold text-stone-600 mb-1">営業終了</label>
                 <input id="set-close-time" type="time" class="w-full px-2 py-2 bg-white border-2 border-[#8c7355] rounded text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-600 mb-1">同時予約枠</label>
+                <select id="set-max-slots" class="w-full px-1.5 py-2 bg-white border-2 border-[#8c7355] rounded text-xs font-bold">
+                  <option value="1">1枠</option>
+                  <option value="2">2枠（掛け持ち）</option>
+                  <option value="3">3枠</option>
+                </select>
               </div>
             </div>
           </div>
@@ -1077,7 +1085,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">開始時刻 <span class="text-rose-600">*</span></label>
-            <select id="rf-start" onchange="onReservationTimeOrDurationChange()" class="w-full px-2.5 py-2 bg-white border-2 border-[#8c7355] rounded text-xs tabular-nums"><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option></select>
+            <select id="rf-start" onchange="onReservationTimeOrDurationChange()" class="w-full px-2.5 py-2 bg-white border-2 border-[#8c7355] rounded text-xs tabular-nums"><option value="00:00">0:00</option><option value="00:30">0:30</option><option value="01:00">1:00</option><option value="01:30">1:30</option><option value="02:00">2:00</option><option value="02:30">2:30</option><option value="03:00">3:00</option><option value="03:30">3:30</option><option value="04:00">4:00</option><option value="04:30">4:30</option><option value="05:00">5:00</option><option value="05:30">5:30</option><option value="06:00">6:00</option><option value="06:30">6:30</option><option value="07:00">7:00</option><option value="07:30">7:30</option><option value="08:00">8:00</option><option value="08:30">8:30</option><option value="09:00">9:00</option><option value="09:30">9:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option></select>
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">施術時間(分)</label>
@@ -2079,7 +2087,7 @@
         settings: {
           salon_name: 'HAIR QUEST', monthly_goal: 600000,
           tax_display_mode: 'inclusive', default_tax_input_mode: 'inclusive',
-          last_reservation_view: 'day', business_hours: { open: '09:00', close: '20:00', slot_minutes: 30 }
+          last_reservation_view: 'day', business_hours: { open: '09:00', close: '20:00', slot_minutes: 30, max_concurrent_slots: 2 }
         }
       };
     }
@@ -2091,7 +2099,8 @@
       if (!s.settings.tax_display_mode) s.settings.tax_display_mode = 'inclusive';
       if (!s.settings.default_tax_input_mode) s.settings.default_tax_input_mode = 'inclusive';
       if (!s.settings.last_reservation_view) s.settings.last_reservation_view = 'day';
-      if (!s.settings.business_hours) s.settings.business_hours = { open: '09:00', close: '20:00', slot_minutes: 30 };
+      if (!s.settings.business_hours) s.settings.business_hours = { open: '09:00', close: '20:00', slot_minutes: 30, max_concurrent_slots: 2 };
+      if (!s.settings.business_hours.max_concurrent_slots) s.settings.business_hours.max_concurrent_slots = 2;
       s.menus.forEach(m => { if (!m.duration_minutes) m.duration_minutes = 60; if (m.is_favorite === undefined) m.is_favorite = false; });
       s.visits.forEach(v => {
         if (v.tax_inclusive_amount == null) {
@@ -2566,6 +2575,7 @@
               <span class="font-bold text-base text-[#2a2018]">${escapeHtml(cname)}</span>
               <span class="text-[10px] px-1.5 py-0.5 rounded font-bold flex items-center gap-1 ${st.badge}"><i data-lucide="${st.icon}" class="w-3 h-3"></i><span>${r.reservation_status}</span></span>
               <span class="text-[10px] px-1.5 py-0.5 rounded font-bold ${r.booking_type === '指名' ? 'bg-indigo-100 text-indigo-800' : 'bg-stone-200 text-stone-700'}">${r.booking_type}</span>
+              ${(r.reservation_status !== 'キャンセル' && r.reservation_status !== '無断キャンセル' && (state.reservations || []).some(other => other.id !== r.id && other.reservation_date === r.reservation_date && other.reservation_status !== 'キャンセル' && other.reservation_status !== '無断キャンセル' && r.start_time < other.end_time && r.end_time > other.start_time)) ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 border border-amber-400 text-amber-900 font-bold">掛け持ち</span>` : ''}
               ${r.linked_visit_id ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-300 text-amber-950 font-bold">売上登録済み</span>` : ''}
             </div>
             <div class="text-xs text-stone-600 truncate">${escapeHtml((r.menu_names_snapshot || []).join('・') || 'メニュー未定')}${r.memo ? ` ｜ ${escapeHtml(r.memo)}` : ''}</div>
@@ -2647,6 +2657,31 @@
       checkReservationOverlap();
     }
 
+    function getMaxConcurrentSlots() {
+      return Number((state.settings.business_hours && state.settings.business_hours.max_concurrent_slots) || 2);
+    }
+
+    function getPeakConcurrentReservations(date, start, end, excludeId = '') {
+      const conflicts = (state.reservations || []).filter(r =>
+        r.id !== excludeId &&
+        r.reservation_date === date &&
+        r.reservation_status !== 'キャンセル' &&
+        r.reservation_status !== '無断キャンセル' &&
+        (start < r.end_time && end > r.start_time)
+      );
+      if (conflicts.length === 0) return { peak: 0, conflicts: [] };
+      const points = new Set([start]);
+      conflicts.forEach(c => {
+        if (c.start_time > start && c.start_time < end) points.add(c.start_time);
+      });
+      let peak = 0;
+      points.forEach(t => {
+        const cnt = conflicts.filter(c => c.start_time <= t && c.end_time > t).length;
+        if (cnt > peak) peak = cnt;
+      });
+      return { peak, conflicts };
+    }
+
     function checkReservationOverlap() {
       const id = document.getElementById('rf-id').value;
       const date = document.getElementById('rf-date').value;
@@ -2654,11 +2689,19 @@
       const end = document.getElementById('rf-end').value;
       const warn = document.getElementById('rf-overlap-warning');
       if (!date || !start || !end) { warn.classList.add('hidden'); return; }
-      const conflicts = (state.reservations || []).filter(r => r.id !== id && r.reservation_date === date && r.reservation_status !== 'キャンセル' && r.reservation_status !== '無断キャンセル' && (start < r.end_time && end > r.start_time));
-      if (conflicts.length > 0) {
-        warn.textContent = `⚠ この時間帯には別の予約が登録されています：${conflicts.map(c => `${c.customer_name_snapshot}様 (${c.start_time}〜${c.end_time})`).join('、')}`;
+      const maxSlots = getMaxConcurrentSlots();
+      const { peak, conflicts } = getPeakConcurrentReservations(date, start, end, id);
+      if (peak === 0) {
+        warn.classList.add('hidden');
+      } else if (peak < maxSlots) {
+        warn.className = 'bg-amber-50 border-2 border-amber-500 rounded p-2.5 text-xs text-amber-900 font-bold';
+        warn.textContent = `ℹ 掛け持ち予約（現在 ${peak}枠 / 上限 ${maxSlots}枠まで登録可能）：${conflicts.map(c => `${c.customer_name_snapshot}様 (${c.start_time}〜${c.end_time})`).join('、')}`;
         warn.classList.remove('hidden');
-      } else { warn.classList.add('hidden'); }
+      } else {
+        warn.className = 'bg-rose-100 border-2 border-rose-500 rounded p-2.5 text-xs text-rose-900 font-bold';
+        warn.textContent = `⚠ この時間帯は同時予約の上限（${maxSlots}枠）に達しています：${conflicts.map(c => `${c.customer_name_snapshot}様 (${c.start_time}〜${c.end_time})`).join('、')}`;
+        warn.classList.remove('hidden');
+      }
     }
 
     function onReservationCustomerSelected() {
@@ -2710,6 +2753,15 @@
 
       if (!cid || !rdate || !start) { showToast('顧客・予約日・開始時刻は必須です'); return; }
       if (resFormMenus.length === 0) { showToast('施術メニューを1つ以上選択してください'); return; }
+      const statusVal = document.getElementById('rf-status').value;
+      if (statusVal !== 'キャンセル' && statusVal !== '無断キャンセル') {
+        const maxSlots = getMaxConcurrentSlots();
+        const { peak } = getPeakConcurrentReservations(rdate, start, end, id);
+        if (peak >= maxSlots) {
+          showToast(`この時間帯は同時予約の上限（${maxSlots}枠）に達しているため登録できません`);
+          return;
+        }
+      }
 
       const cust = state.customers.find(c => c.id === cid);
       const nowIso = formatDateTimeLocal(getJSTNow());
@@ -3667,6 +3719,8 @@
       document.getElementById('set-monthly-goal').value = state.settings.monthly_goal || 600000;
       document.getElementById('set-open-time').value = (state.settings.business_hours && state.settings.business_hours.open) || '09:00';
       document.getElementById('set-close-time').value = (state.settings.business_hours && state.settings.business_hours.close) || '20:00';
+      const maxSlotsEl = document.getElementById('set-max-slots');
+      if (maxSlotsEl) maxSlotsEl.value = String(getMaxConcurrentSlots());
 
       document.getElementById('settings-menu-list').innerHTML = state.menus.sort((a, b) => a.display_order - b.display_order).map(m => `<div class="flex items-center justify-between bg-white border border-[#d6c7b2] rounded p-2 text-xs"><div><button onclick="toggleMenuFavorite('${m.id}')" class="mr-1 text-amber-500 font-bold">${m.is_favorite ? '★' : '☆'}</button><span class="font-bold text-sm ${m.is_active ? '' : 'line-through text-stone-400'}">${escapeHtml(m.name)}</span><span class="ml-1 text-stone-500">(${escapeHtml(m.category)} / ${m.duration_minutes || 60}分)</span><div class="text-stone-600 tabular-nums ml-5">${yen(m.default_price)}</div></div><div class="flex gap-1.5"><button onclick="openMenuModal('${m.id}')" class="px-2 py-1 rounded bg-stone-200 font-bold">編集</button><button onclick="toggleMenuActive('${m.id}')" class="px-2 py-1 rounded ${m.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-500'} font-bold">${m.is_active ? '有効' : '無効'}</button></div></div>`).join('');
 
@@ -3693,7 +3747,7 @@
     function saveGeneralSettings() {
       state.settings.salon_name = document.getElementById('set-salon-name').value.trim() || 'HAIR QUEST';
       state.settings.monthly_goal = Math.max(10000, Number(document.getElementById('set-monthly-goal').value) || 600000);
-      state.settings.business_hours = { open: document.getElementById('set-open-time').value || '09:00', close: document.getElementById('set-close-time').value || '20:00', slot_minutes: 30 };
+      state.settings.business_hours = { open: document.getElementById('set-open-time').value || '09:00', close: document.getElementById('set-close-time').value || '20:00', slot_minutes: 30, max_concurrent_slots: Number(document.getElementById('set-max-slots').value) || 2 };
       saveState(); playRetroSound('save'); showToast('基本設定を保存しました', true); renderHome();
     }
 
