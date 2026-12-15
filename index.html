@@ -172,7 +172,7 @@
       <div class="min-w-0 flex-1">
         <img id="sidebar-logo-img" src="" alt="メインロゴ" class="hidden max-h-9 max-w-full object-contain mb-0.5" />
         <h1 id="sidebar-salon-name" class="font-pixel text-lg text-amber-400 leading-tight truncate">HAIR QUEST</h1>
-        <p class="text-[11px] text-slate-400">異世界美容師ギルド <span class="text-amber-400/80 font-pixel">v1.4</span></p>
+        <p class="text-[11px] text-slate-400">異世界美容師ギルド <span class="text-amber-400/80 font-pixel">v1.8</span></p>
       </div>
     </div>
 
@@ -260,6 +260,26 @@
           </div>
         </div>
 
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <button onclick="openReservationModal()" class="rpg-btn bg-sky-600 hover:bg-sky-500 text-white font-bold py-3 px-2.5 rounded flex items-center justify-center gap-1.5 text-xs sm:text-sm whitespace-nowrap">
+            <i data-lucide="calendar-plus" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i>
+            <span>＋ 予約を登録</span>
+          </button>
+          <button onclick="openSaleFormModal()" class="rpg-btn-gold py-3 px-2.5 rounded flex items-center justify-center gap-1.5 text-xs sm:text-sm whitespace-nowrap">
+            <i data-lucide="plus-circle" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i>
+            <span>＋ 売上を登録</span>
+          </button>
+          <button onclick="openCustomerModal()" class="rpg-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-2.5 rounded flex items-center justify-center gap-1.5 text-xs sm:text-sm whitespace-nowrap">
+            <i data-lucide="user-plus" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i>
+            <span>＋ 新規カルテ</span>
+          </button>
+          <button onclick="switchTab('customers', {focusSearch: true})" class="rpg-btn bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-2.5 rounded flex items-center justify-center gap-1.5 text-xs sm:text-sm whitespace-nowrap">
+            <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i>
+            <span>冒険者検索</span>
+          </button>
+        </div>
+
         <!-- Today's Reservations & Tasks -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="cream-card p-4 space-y-2.5">
@@ -321,25 +341,6 @@
           </div>
         </div>
 
-        <!-- Quick Actions -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <button onclick="openReservationModal()" class="rpg-btn bg-sky-600 hover:bg-sky-500 text-white font-bold py-3.5 px-3 rounded flex items-center justify-center gap-2 text-sm">
-            <i data-lucide="calendar-plus" class="w-5 h-5"></i>
-            <span>＋ 予約を登録</span>
-          </button>
-          <button onclick="openSaleFormModal()" class="rpg-btn-gold py-3.5 px-3 rounded flex items-center justify-center gap-2 text-sm">
-            <i data-lucide="plus-circle" class="w-5 h-5"></i>
-            <span>＋ 売上を登録</span>
-          </button>
-          <button onclick="openCustomerModal()" class="rpg-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-3 rounded flex items-center justify-center gap-2 text-sm">
-            <i data-lucide="user-plus" class="w-5 h-5"></i>
-            <span>＋ 新規カルテ</span>
-          </button>
-          <button onclick="switchTab('customers', {focusSearch: true})" class="rpg-btn bg-slate-700 hover:bg-slate-600 text-white font-bold py-3.5 px-3 rounded flex items-center justify-center gap-2 text-sm">
-            <i data-lucide="search" class="w-5 h-5"></i>
-            <span>冒険者検索</span>
-          </button>
-        </div>
 
         <!-- Monthly Quest & Achievements -->
         <div class="rpg-window p-4 space-y-3">
@@ -777,7 +778,7 @@
         <!-- WORLD CONFIG -->
         <div class="rpg-window-gold p-4 space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
-            <h3 class="font-pixel text-base text-amber-400">WORLD CONFIG（見た目カスタマイズ） <span class="text-xs text-slate-400 font-normal">v1.4</span></h3>
+            <h3 class="font-pixel text-base text-amber-400">WORLD CONFIG（見た目カスタマイズ） <span class="text-xs text-slate-400 font-normal">v1.8</span></h3>
             <span class="text-[11px] text-slate-400">※ 設定変更は顧客・売上データに影響しません</span>
           </div>
 
@@ -1076,7 +1077,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">開始時刻 <span class="text-rose-600">*</span></label>
-            <input id="rf-start" type="time" onchange="onReservationTimeOrDurationChange()" class="w-full px-2.5 py-2 bg-white border-2 border-[#8c7355] rounded text-xs" />
+            <select id="rf-start" onchange="onReservationTimeOrDurationChange()" class="w-full px-2.5 py-2 bg-white border-2 border-[#8c7355] rounded text-xs tabular-nums"><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option></select>
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">施術時間(分)</label>
@@ -1136,6 +1137,10 @@
         </div>
       </div>
 
+      <label class="flex items-center gap-2 text-xs font-bold text-stone-700 bg-sky-50 border border-sky-200 rounded px-3 py-2 cursor-pointer">
+        <input id="rf-sync-gcal" type="checkbox" class="rounded" />
+        <span>🗓 保存後にGoogleカレンダーを開く</span>
+      </label>
       <div class="flex justify-end gap-2 pt-2 border-t border-[#d6c7b2]">
         <button onclick="closeModal('modal-reservation')" class="px-4 py-2 rounded bg-stone-300 text-stone-800 text-sm font-bold">閉じる</button>
         <button onclick="saveReservationForm()" class="rpg-btn-gold px-5 py-2 rounded text-sm">予約を保存する</button>
@@ -2582,6 +2587,8 @@
       const r = resId ? (state.reservations || []).find(x => x.id === resId) : null;
       document.getElementById('modal-res-title').textContent = r ? '予約を変更・編集' : '新規予約を登録';
       document.getElementById('rf-id').value = r ? r.id : '';
+      const syncCb = document.getElementById('rf-sync-gcal');
+      if (syncCb) syncCb.checked = !r;
 
       const sortedMenus = [...state.menus].filter(m => m.is_active).sort((a, b) => (b.is_favorite ? 1 : 0) - (a.is_favorite ? 1 : 0) || a.display_order - b.display_order);
       document.getElementById('rf-menu-chips').innerHTML = sortedMenus.map(m => `<button type="button" onclick="addMenuToReservation('${m.id}')" class="px-2.5 py-1 rounded bg-white border border-[#8c7355] hover:bg-amber-100 text-xs font-bold text-[#2a2018]">${m.is_favorite ? '★ ' : '＋ '}${escapeHtml(m.name)} (${yen(m.default_price)} / ${m.duration_minutes || 60}分)</button>`).join('');
@@ -2589,7 +2596,13 @@
       if (r) {
         populateReservationCustomerSelect(r.customer_id);
         document.getElementById('rf-date').value = r.reservation_date;
-        document.getElementById('rf-start').value = r.start_time;
+        const startSel = document.getElementById('rf-start');
+        if (r.start_time && ![...startSel.options].some(o => o.value === r.start_time)) {
+          const opt = document.createElement('option');
+          opt.value = r.start_time; opt.textContent = r.start_time;
+          startSel.appendChild(opt);
+        }
+        startSel.value = r.start_time;
         document.getElementById('rf-duration').value = r.duration_minutes || 60;
         document.getElementById('rf-end').value = r.end_time;
         resFormBookingType = r.booking_type || '指名';
@@ -2709,17 +2722,74 @@
         booking_type: resFormBookingType, memo: document.getElementById('rf-memo').value.trim(), updated_at: nowIso
       };
 
+      let savedRes = null;
       if (id) {
         const idx = state.reservations.findIndex(r => r.id === id);
-        if (idx !== -1) state.reservations[idx] = { ...state.reservations[idx], ...payload };
+        if (idx !== -1) {
+          state.reservations[idx] = { ...state.reservations[idx], ...payload };
+          savedRes = state.reservations[idx];
+        }
       } else {
-        state.reservations.push({ id: uuid(), ...payload, linked_visit_id: null, created_at: nowIso });
+        savedRes = { id: uuid(), ...payload, linked_visit_id: null, created_at: nowIso };
+        state.reservations.push(savedRes);
       }
+      const syncCb = document.getElementById('rf-sync-gcal');
+      const shouldOpenGcal = !!(syncCb && syncCb.checked && savedRes);
+      const gcalUrl = shouldOpenGcal ? buildReservationGoogleCalUrl(savedRes) : '';
+      let gcalOpened = false;
+      if (shouldOpenGcal && gcalUrl) {
+        try {
+          const win = window.open(gcalUrl, '_blank', 'noopener,noreferrer');
+          if (win) gcalOpened = true;
+        } catch (e) {}
+      }
+
       saveState(); playRetroSound('save'); closeModal('modal-reservation');
-      showToast(id ? '予約を更新しました' : '予約を登録しました！', true);
       if (currentTab === 'reservations') renderReservations();
       if (currentTab === 'home') renderHome();
       if (currentTab === 'sales') renderSalesList();
+
+      if (shouldOpenGcal && !gcalOpened && savedRes) {
+        openReservationDetailModal(savedRes.id);
+        showToast('予約を保存しました！下の「Googleカレンダーで開く」を押してください', true);
+      } else {
+        showToast(id ? '予約を更新しました' : '予約を登録しました！', true);
+      }
+    }
+
+
+    function toCalUTCStamp(ymd, hhmm) {
+      const [y, m, d] = ymd.split('-').map(Number);
+      const [hh, mm] = (hhmm || '10:00').split(':').map(Number);
+      const utcMs = Date.UTC(y, m - 1, d, hh - 9, mm, 0);
+      const dt = new Date(utcMs);
+      const pad = n => String(n).padStart(2, '0');
+      return `${dt.getUTCFullYear()}${pad(dt.getUTCMonth() + 1)}${pad(dt.getUTCDate())}T${pad(dt.getUTCHours())}${pad(dt.getUTCMinutes())}00Z`;
+    }
+
+    function buildReservationGoogleCalUrl(r) {
+      const cust = state.customers.find(c => c.id === r.customer_id);
+      const cname = cust ? cust.name : (r.customer_name_snapshot || 'お客様');
+      const menus = (r.menu_names_snapshot || []).join('・') || '施術';
+      const title = `${cname}様（${menus}）`;
+      const details = `お客様: ${cname}様\n担当: ${r.booking_type || '指名'}\nメニュー: ${menus}\n予定金額: ${yen(r.planned_amount)}${r.memo ? '\nメモ: ' + r.memo : ''}`;
+      const start = toCalUTCStamp(r.reservation_date, r.start_time);
+      const end = toCalUTCStamp(r.reservation_date, r.end_time || addMinutesToTime(r.start_time, r.duration_minutes || 60));
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${start}/${end}&details=${encodeURIComponent(details)}`;
+    }
+
+    function copyReservationCalText(resId) {
+      const r = (state.reservations || []).find(x => x.id === resId);
+      if (!r) return;
+      const cust = state.customers.find(c => c.id === r.customer_id);
+      const cname = cust ? cust.name : (r.customer_name_snapshot || 'お客様');
+      const menus = (r.menu_names_snapshot || []).join('・') || '施術';
+      const txt = `${r.reservation_date} ${r.start_time}〜${r.end_time} ${cname}様（${menus} / ${r.booking_type || '指名'} / ${yen(r.planned_amount)}）`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('予約内容をコピーしました！')).catch(() => showToast('コピーできませんでした'));
+      } else {
+        showToast(txt);
+      }
     }
 
     function openReservationDetailModal(resId) {
@@ -2743,6 +2813,16 @@
           <div class="flex justify-between"><span class="text-stone-500">予定金額</span><span class="font-bold tabular-nums">${yen(r.planned_amount)}</span></div>
           <div class="flex justify-between items-center"><span class="text-stone-500">ステータス</span><span class="px-2 py-0.5 rounded text-xs font-bold ${st.badge}">${r.reservation_status}</span></div>
           ${r.memo ? `<div class="bg-white border border-[#d6c7b2] rounded p-2 text-xs">メモ: ${escapeHtml(r.memo)}</div>` : ''}
+        </div>
+        <div class="bg-sky-50 p-2.5 rounded border border-sky-200 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-sky-900">Googleカレンダー連携</span>
+            <button type="button" onclick="copyReservationCalText('${r.id}')" class="text-[11px] font-bold text-sky-700 hover:underline">予定文字をコピー</button>
+          </div>
+          <a href="${buildReservationGoogleCalUrl(r)}" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold flex items-center justify-center gap-1.5">
+            <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+            <span>Googleカレンダーで開く</span>
+          </a>
         </div>
         <div class="bg-[#efe5d5] p-2.5 rounded border border-[#d6c7b2] space-y-2">
           <div class="text-xs font-bold text-stone-600">ステータス変更</div>
@@ -2920,6 +3000,12 @@
       document.getElementById('cf-caution').value = cust ? (cust.caution_memo || '') : '';
       document.getElementById('cf-memo').value = cust ? (cust.customer_memo || '') : '';
       openModal('modal-customer');
+      const mcBox = document.querySelector('#modal-customer > div');
+      if (mcBox) mcBox.scrollTop = 0;
+      setTimeout(() => {
+        const nameEl = document.getElementById('cf-name');
+        if (nameEl) nameEl.focus();
+      }, 60);
     }
 
     function saveCustomerForm() {
