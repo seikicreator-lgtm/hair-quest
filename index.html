@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HAIR QUEST — 異世界美容師ギルド 顧客カルテ・予約・売上管理</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -159,6 +159,63 @@
       100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 2px #090d16, var(--glow-shadow); }
     }
     .animate-sparkle { animation: goldSparkle 0.55s ease-out; }
+    main, .grid > *, .flex > *, input, select, textarea { min-width: 0; }
+    .cream-card, .rpg-window, .rpg-window-gold { overflow-wrap: anywhere; }
+    #toast-box { max-width: calc(100% - 2rem); pointer-events: none; }
+    #sale-footer {
+      position: sticky; bottom: -1rem; z-index: 1; background: var(--bg-cream);
+      margin-inline: -0.5rem; padding: .4rem .5rem max(.75rem, env(safe-area-inset-bottom));
+    }
+    #sale-footer button { flex-shrink: 0; }
+    #view-sales > div:first-child > div:last-child { flex-wrap: wrap; }
+    #modal-res-detail-body .space-y-2.text-sm > div.flex { gap: .5rem; flex-wrap: wrap; }
+    #modal-res-detail-body .space-y-2.text-sm > div.flex > span:first-child { flex-shrink: 0; }
+    #modal-res-detail-body .space-y-2.text-sm > div.flex > span:nth-child(2) { flex: 1; text-align: right; }
+    #modal-res-detail-body .space-y-2.text-sm > div.flex > span.rounded { flex: initial; }
+    #modal-res-detail-body button { flex-shrink: 0; }
+    #modal-res-detail-body > div:last-child { flex-wrap: wrap; gap: .5rem; }
+    #view-analytics button { flex-shrink: 0; }
+    #view-analytics h3 + div.flex { flex-wrap: wrap; }
+    #modal-sale > div { scroll-padding-bottom: 7.5rem; }
+    [id^="modal-"].fixed > div, #recovery > div {
+      max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain;
+    }
+    body:has([id^="modal-"].fixed:not(.hidden)),body:has(#recovery:not(.hidden)) { overflow: hidden; }
+    input, select, textarea { max-width: 100%; box-sizing: border-box; }
+    input:is([type="date"],[type="time"],[type="month"],[type="datetime-local"]) {
+      -webkit-appearance: none; min-height: 2.55rem;
+    }
+    input::-webkit-date-and-time-value { text-align: left; margin: 0; }
+    #sf-product-picker { max-width: 62%; }
+    #sf-discount-type { flex-shrink: 0; }
+    #cust-detail-panel { scroll-margin-top: 1rem; }
+    nav.fixed { padding-bottom: env(safe-area-inset-bottom); }
+    @media(max-width: 767px) {
+      body :is(input,select,textarea):not([type="checkbox"]):not([type="radio"]) { font-size: 16px !important; }
+      [id^="modal-"].fixed > div > div:first-child button { min-width: 36px; min-height: 36px; }
+      #sf-menu-chips button, #rf-menu-chips button, #sf-selected-menus button, #sf-selected-products button { min-height: 36px; }
+      #sf-selected-products > div { flex-wrap: wrap; }
+      #sf-selected-products > div > span:first-child { flex-basis: 100%; }
+      #sf-selected-products input:last-of-type { flex: 1; }
+      #modal-sale > div, #modal-reservation > div { padding: .875rem !important; }
+      #sale-footer { bottom: -.875rem; }
+      #sale-footer button { padding-inline: .5rem; font-size: 12px; }
+      #sf-selected-menus input { flex-shrink: 0; }
+      #view-reservations button[onclick^="shiftReservationDate"], #view-reservations button[onclick^="jumpReservationToday"] { flex-shrink: 0; }
+      #res-anchor-date { flex: 1 1 150px; }
+      #view-reservations .cream-card > div:first-child > div:last-child { flex-wrap: wrap; }
+      #modal-sale > div { scroll-padding-top: 4rem; }
+      #modal-res-detail-body > div:last-child button { padding-inline: .55rem; }
+      #view-sales > div:first-child > div:last-child { justify-content: space-between; }
+      #view-sales > div:first-child .rpg-btn-gold { padding-inline: .5rem; }
+      #view-sales > div:first-child .rpg-btn-gold svg { display: none; }
+      #view-sales > div:nth-child(2) button { padding-inline: .45rem; }
+      #view-sales > div:nth-child(2) > div:first-child { flex-wrap: wrap; }
+      .period-btn { white-space: nowrap; }
+      #sale-footer #sticky-total { font-size: 16px; }
+      #sf-menu-chips button, #rf-menu-chips button { max-width: 100%; }
+      #sale-footer > div:last-child { flex-wrap: wrap; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col md:flex-row density-standard">
@@ -172,7 +229,7 @@
       <div class="min-w-0 flex-1">
         <img id="sidebar-logo-img" src="" alt="メインロゴ" class="hidden max-h-9 max-w-full object-contain mb-0.5" />
         <h1 id="sidebar-salon-name" class="font-pixel text-lg text-amber-400 leading-tight truncate">HAIR QUEST</h1>
-        <p class="text-[11px] text-slate-400">異世界美容師ギルド <span class="text-amber-400/80 font-pixel">v1.16</span></p>
+        <p class="text-[11px] text-slate-400">異世界美容師ギルド <span class="text-amber-400/80 font-pixel">v1.21</span></p>
       </div>
     </div>
 
@@ -432,6 +489,8 @@
             <div id="home-recent-visits" class="divide-y divide-[#e2d6c3]"></div>
           </div>
         </div>
+        <div class="cream-card p-4 space-y-2" id="reunion"></div>
+        <div class="rpg-window p-4 text-xs" id="backup-home"></div>
       </section>
 
       <!-- ==================== 2. RESERVATIONS (クエスト掲示板) ==================== -->
@@ -552,7 +611,7 @@
               </div>
               <div id="cust-date-year-wrap" class="hidden">
                 <label class="block text-xs font-bold text-stone-600 mb-1">対象年</label>
-                <input id="cust-date-year" type="number" min="2020" max="2035" onchange="renderCustomerDateSearch()" class="w-24 px-3 py-2 bg-white border-2 border-[#8c7355] rounded text-sm text-[#2a2018]" />
+                <input id="cust-date-year" type="number" inputmode="numeric" min="2020" max="2035" onchange="renderCustomerDateSearch()" class="w-24 px-3 py-2 bg-white border-2 border-[#8c7355] rounded text-sm text-[#2a2018]" />
               </div>
             </div>
             <div id="cust-date-results" class="space-y-2"></div>
@@ -679,6 +738,15 @@
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="analytics-kpi-grid"></div>
+        <div class="cream-card p-4 space-y-3">
+          <h3 class="font-pixel text-base flex items-center gap-2"><i data-lucide="trending-up" class="w-4 h-4 text-emerald-700"></i><span>経営分析（<span class="tax-mode-label">税込</span>）</span></h3>
+          <div id="business-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+          <details class="text-xs text-stone-600 leading-relaxed"><summary class="cursor-pointer font-bold">計算方法と対象</summary>
+            <p class="mt-2">会計単価は確定売上を会計件数で割った額です。平均客単価は期間内の実人数で計算します。</p>
+            <p>時間単価は技術売上を延べ施術時間で割った目安です。予約の所要時間を優先し、予約なしはメニュー時間の合計を使います。旧記録は現行の登録時間で推定し、時間不明の会計は除きます。掛け持ちは個別に加算します。</p>
+            <p>店販比率は確定売上に占める店販売上の割合です。再来率は期間内に来店した実人数のうち、来店日より前の日にも来店歴がある方の割合です。期間中に再来した新規客も含みます。</p>
+          </details>
+        </div>
 
         <div class="cream-card p-4 space-y-3">
           <h3 class="font-pixel text-base text-[#2a2018] flex items-center gap-2">
@@ -772,7 +840,7 @@
         <!-- WORLD CONFIG -->
         <div class="rpg-window-gold p-4 space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
-            <h3 class="font-pixel text-base text-amber-400">WORLD CONFIG（見た目カスタマイズ） <span class="text-xs text-slate-400 font-normal">v1.16</span></h3>
+            <h3 class="font-pixel text-base text-amber-400">WORLD CONFIG（見た目カスタマイズ） <span class="text-xs text-slate-400 font-normal">v1.21</span></h3>
             <span class="text-[11px] text-slate-400">※ 設定変更は顧客・売上データに影響しません</span>
           </div>
 
@@ -954,7 +1022,7 @@
             </div>
             <div>
               <label class="block text-xs font-bold text-stone-600 mb-1">月間売上目標（円）</label>
-              <input id="set-monthly-goal" type="number" step="10000" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded text-sm tabular-nums" />
+              <input id="set-monthly-goal" type="number" inputmode="numeric" step="10000" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded text-sm tabular-nums" />
             </div>
             <div class="grid grid-cols-3 gap-2">
               <div>
@@ -999,10 +1067,11 @@
         </div>
 
         <!-- Backup & Export -->
+        <div id="backup-settings" class="rpg-window p-4 text-xs"></div>
         <div class="cream-card p-4 space-y-3">
           <h3 class="font-pixel text-base text-[#2a2018]">ギルド記録の保管・バックアップ</h3>
           <p class="text-xs text-amber-900 bg-amber-100 border border-amber-300 rounded p-2">
-            ※ バックアップには顧客・予約・売上・税率履歴・世界観コンフィグが含まれます。復元時は確認画面が表示されます。
+            ※ 未確定の下書きは対象外です。バックアップには顧客・予約・売上・税率履歴・世界観コンフィグが含まれます。復元時は確認画面が表示されます。
           </p>
           <div class="flex flex-wrap gap-2">
             <button onclick="exportCustomersCSV()" class="px-3 py-2 rounded bg-emerald-700 text-white text-xs font-bold">顧客一覧 CSV出力</button>
@@ -1057,7 +1126,7 @@
     <div class="cream-card w-full max-w-2xl max-h-[92vh] overflow-y-auto overflow-x-hidden p-3.5 sm:p-4 space-y-3">
       <div class="flex items-center justify-between border-b-2 border-[#d6c7b2] pb-2">
         <h3 id="modal-res-title" class="font-pixel text-lg text-[#2a2018]">予約を登録</h3>
-        <button onclick="closeModal('modal-reservation')" class="text-stone-500 hover:text-stone-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="requestClose('modal-reservation')" class="text-stone-500 hover:text-stone-800"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <input type="hidden" id="rf-id" />
 
@@ -1083,7 +1152,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">施術時間(分)</label>
-            <input id="rf-duration" type="number" step="15" min="15" value="60" oninput="onReservationTimeOrDurationChange()" class="w-full px-2.5 py-2 bg-white border-2 border-[#8c7355] rounded text-xs tabular-nums" />
+            <input id="rf-duration" type="number" inputmode="numeric" step="15" min="15" value="60" oninput="onReservationTimeOrDurationChange()" class="w-full px-2.5 py-2 bg-white border-2 border-[#8c7355] rounded text-xs tabular-nums" />
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">終了時刻(自動)</label>
@@ -1092,6 +1161,7 @@
         </div>
 
         <div class="flex flex-wrap gap-1.5 items-center">
+          <button type="button" onclick="extendReservation()" class="bg-[#2a2018] text-amber-300 text-xs px-3 py-2 rounded font-bold">＋30分延長</button>
           <span class="text-[11px] font-bold text-stone-500">よく使う時刻:</span>
           <button type="button" onclick="setResQuickTime('10:00')" class="px-2 py-0.5 rounded bg-white border border-[#8c7355] text-xs">10:00</button>
           <button type="button" onclick="setResQuickTime('11:00')" class="px-2 py-0.5 rounded bg-white border border-[#8c7355] text-xs">11:00</button>
@@ -1129,7 +1199,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-stone-600 mb-1">予定金額（円）</label>
-            <input id="rf-planned-amount" type="number" step="100" value="0" class="w-full px-2.5 py-1.5 bg-white border border-[#8c7355] rounded text-xs font-bold tabular-nums" />
+            <input id="rf-planned-amount" type="number" inputmode="numeric" step="100" value="0" class="w-full px-2.5 py-1.5 bg-white border border-[#8c7355] rounded text-xs font-bold tabular-nums" />
           </div>
         </div>
 
@@ -1144,7 +1214,7 @@
         <span>🗓 保存後にGoogleカレンダーを開く</span>
       </label>
       <div class="flex justify-end gap-2 pt-2 border-t border-[#d6c7b2]">
-        <button onclick="closeModal('modal-reservation')" class="px-4 py-2 rounded bg-stone-300 text-stone-800 text-sm font-bold">閉じる</button>
+        <button onclick="requestClose('modal-reservation')" class="px-4 py-2 rounded bg-stone-300 text-stone-800 text-sm font-bold">閉じる</button>
         <button onclick="saveReservationForm()" class="rpg-btn-gold px-5 py-2 rounded text-sm">予約を保存する</button>
       </div>
     </div>
@@ -1160,7 +1230,7 @@
     <div class="cream-card w-full max-w-lg max-h-[90vh] overflow-y-auto overflow-x-hidden p-4 space-y-3">
       <div class="flex items-center justify-between border-b-2 border-[#d6c7b2] pb-2">
         <h3 id="modal-customer-title" class="font-pixel text-lg text-[#2a2018]">新規カルテ登録</h3>
-        <button onclick="closeModal('modal-customer')" class="text-stone-500 hover:text-stone-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="requestClose('modal-customer')" class="text-stone-500 hover:text-stone-800"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <input type="hidden" id="cf-id" />
       <div class="space-y-2.5 text-sm">
@@ -1192,7 +1262,7 @@
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2 border-t border-[#d6c7b2]">
-        <button onclick="closeModal('modal-customer')" class="px-4 py-2 rounded bg-stone-300 text-stone-800 text-sm font-bold">キャンセル</button>
+        <button onclick="requestClose('modal-customer')" class="px-4 py-2 rounded bg-stone-300 text-stone-800 text-sm font-bold">キャンセル</button>
         <button onclick="saveCustomerForm()" class="rpg-btn-gold px-5 py-2 rounded text-sm">保存する</button>
       </div>
     </div>
@@ -1203,12 +1273,16 @@
     <div class="cream-card w-full max-w-2xl max-h-[92vh] overflow-y-auto p-4 space-y-3">
       <div class="flex items-center justify-between border-b-2 border-[#d6c7b2] pb-2">
         <h3 id="modal-sale-title" class="font-pixel text-lg text-[#2a2018]">売上・施術を登録</h3>
-        <button onclick="closeModal('modal-sale')" class="text-stone-500 hover:text-stone-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="requestClose('modal-sale')" class="text-stone-500 hover:text-stone-800"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <input type="hidden" id="sf-id" />
       <input type="hidden" id="sf-reservation-id" />
       <input type="hidden" id="sf-planned-amount" />
 
+      <div id="draft-tools" class="hidden flex flex-wrap items-center gap-2 text-xs">
+        <select id="draft-list" class="flex-1 bg-white border border-stone-400 rounded p-2" onchange="switchDraft(this.value)"></select>
+        <button type="button" onclick="switchDraft('new')" class="font-bold underline text-amber-900 p-2">別の会計を開始</button>
+      </div>
       <div id="sf-res-link-banner" class="hidden bg-sky-100 border-2 border-sky-500 rounded p-2 text-xs text-sky-900 font-bold"></div>
 
       <div class="space-y-3 text-sm">
@@ -1240,6 +1314,7 @@
           </div>
         </div>
 
+        <div id="sale-history" class="hidden rounded border-2 border-[#d6c7b2] bg-white p-3 text-xs space-y-2"></div>
         <div id="sf-prev-next-memo" class="hidden bg-amber-100 border-2 border-amber-500 rounded p-2.5 text-xs text-amber-950"></div>
 
         <div>
@@ -1267,7 +1342,7 @@
                 <option value="amount">円引き</option>
                 <option value="percent">%OFF</option>
               </select>
-              <input id="sf-discount-val" type="number" min="0" value="0" oninput="recalcSaleTotals()" class="w-full px-2 py-1.5 bg-white border border-[#8c7355] rounded text-xs tabular-nums" />
+              <input id="sf-discount-val" type="number" inputmode="numeric" min="0" value="0" oninput="recalcSaleTotals()" class="w-full px-2 py-1.5 bg-white border border-[#8c7355] rounded text-xs tabular-nums" />
             </div>
           </div>
           <div>
@@ -1315,11 +1390,15 @@
         </div>
       </div>
 
-      <div class="flex justify-between items-center pt-2 border-t border-[#d6c7b2]">
-        <button type="button" onclick="clearSaleDraftAndReset()" class="text-xs text-stone-500 hover:underline">入力をクリア</button>
-        <div class="flex gap-2">
-          <button onclick="closeModal('modal-sale')" class="px-4 py-2 rounded bg-stone-300 text-stone-800 text-sm font-bold">閉じる</button>
-          <button onclick="confirmAndSaveSaleForm()" class="rpg-btn-gold px-5 py-2 rounded text-sm">会計を確定する</button>
+      <div id="sale-footer" class="border-t-2 border-[#d6c7b2]">
+        <div class="flex items-center justify-between gap-2 text-xs mb-1">
+          <button type="button" id="clear-draft" onclick="clearSaleDraftAndReset()" class="underline text-stone-600 py-1">入力をクリア</button>
+          <span id="draft-status" role="status" class="text-right"></span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <div><div class="text-[10px] text-stone-600">税込合計</div><strong id="sticky-total" class="tabular-nums text-lg"></strong></div>
+          <button onclick="requestClose('modal-sale')" class="px-3 py-2.5 rounded bg-stone-300 text-stone-800 text-xs font-bold">閉じる</button>
+          <button onclick="confirmAndSaveSaleForm()" class="rpg-btn-gold px-3 py-2.5 rounded text-sm">会計を確定する</button>
         </div>
       </div>
     </div>
@@ -1341,12 +1420,22 @@
       <h3 class="font-pixel text-lg text-[#2a2018]">月間売上目標の設定</h3>
       <div>
         <label class="block text-xs font-bold text-stone-700 mb-1">目標金額（円）</label>
-        <input id="goal-modal-input" type="number" step="10000" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded text-base font-bold tabular-nums" />
+        <input id="goal-modal-input" type="number" inputmode="numeric" step="10000" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded text-base font-bold tabular-nums" />
       </div>
       <div class="flex justify-end gap-2">
-        <button onclick="closeModal('modal-goal')" class="px-4 py-2 rounded bg-stone-300 text-sm font-bold">キャンセル</button>
+        <button onclick="requestClose('modal-goal')" class="px-4 py-2 rounded bg-stone-300 text-sm font-bold">キャンセル</button>
         <button onclick="saveGoalFromModal()" class="rpg-btn-gold px-4 py-2 rounded text-sm">目標を更新</button>
       </div>
+    </div>
+  </div>
+
+  <div id="recovery" class="hidden fixed inset-0 z-[56] bg-slate-950 flex items-center justify-center p-4">
+    <div class="rpg-window-gold p-5 max-w-md space-y-4 text-sm">
+      <h2 class="font-pixel text-amber-300 text-lg">冒険の書を読み込めません</h2>
+      <p>自動初期化を停止しました。まず元データを退避し、ブラウザの保存設定と空き容量を確認してください。再読み込みしても開けないときは、保存済みのJSONから復元できます。</p>
+      <button onclick="location.reload()" class="rpg-btn-gold rounded p-2">再読み込み</button>
+      <button id="recovery-download" onclick="downloadBlob(savedRaw.get(STORAGE_KEY),'hair_quest_original.json','application/json')" class="rpg-btn rounded p-2 disabled:opacity-40">元データを退避</button>
+      <label class="block text-center bg-sky-700 rounded p-3 cursor-pointer">バックアップを選んで復元<input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden"></label>
     </div>
   </div>
 
@@ -1537,8 +1626,8 @@
     }
 
     function getJSTNow() {
-      const now = new Date();
-      return new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Tokyo' }));
+      const d = new Date(Date.now() + 9 * 3600000);
+      return new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),d.getUTCHours(),d.getUTCMinutes(),d.getUTCSeconds());
     }
 
     function formatDateYMD(d) {
@@ -1575,7 +1664,7 @@
     }
 
     function normalizeKana(str) {
-      return String(str || '').trim().toLowerCase().replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60)).replace(/\s+/g, '');
+      return String(str || '').normalize('NFKC').trim().toLowerCase().replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60)).replace(/\s+/g, '');
     }
 
     function playRetroSound(type = 'save', forceOverride = null) {
@@ -1627,14 +1716,6 @@
     }
 
     // ==================== WORLD CONFIG ENGINE ====================
-    function loadWorldConfig() {
-      try {
-        const raw = localStorage.getItem(WORLD_CONFIG_KEY);
-        if (raw) worldConfig = { ...DEFAULT_WORLD_CONFIG, ...JSON.parse(raw) };
-      } catch (e) {}
-      applyWorldConfig(worldConfig);
-    }
-
     function updateNavIcons(iconStyle) {
       const style = iconStyle || 'mixed';
       document.querySelectorAll('.nav-btn[data-nav]').forEach(btn => {
@@ -1668,7 +1749,7 @@
         else if (style === 'simple') el.innerHTML = '<i data-lucide="shield" class="w-4 h-4"></i>';
         else el.innerHTML = '⚔';
       });
-      if (window.lucide) lucide.createIcons();
+      window.lucide?.createIcons();
     }
 
     function applyWorldConfig(cfg) {
@@ -1882,8 +1963,9 @@
     }
 
     function saveWorldConfig() {
-      worldConfig = readWorldConfigForm();
-      try { localStorage.setItem(WORLD_CONFIG_KEY, JSON.stringify(worldConfig)); } catch (e) {}
+      const next = readWorldConfigForm();
+      if (!commitStorage([[WORLD_CONFIG_KEY, JSON.stringify(next)]])) return;
+      worldConfig = next;
       applyWorldConfig(worldConfig);
       playRetroSound('save');
       showToast('世界観コンフィグを保存しました！', true);
@@ -1900,8 +1982,8 @@
         '世界観コンフィグの初期化',
         '世界観コンフィグを初期設定に戻しますか？（顧客・売上データは保持されます）',
         () => {
+          if (!commitStorage([[WORLD_CONFIG_KEY, JSON.stringify(DEFAULT_WORLD_CONFIG)]])) return;
           worldConfig = { ...DEFAULT_WORLD_CONFIG };
-          try { localStorage.setItem(WORLD_CONFIG_KEY, JSON.stringify(worldConfig)); } catch (e) {}
           applyWorldConfig(worldConfig);
           syncWorldConfigForm(worldConfig);
           showToast('世界観コンフィグを初期化しました');
@@ -1954,7 +2036,7 @@
 
     function setTaxDisplayMode(mode) {
       state.settings.tax_display_mode = mode;
-      saveState();
+      if (!saveState()) return;
       syncTaxDisplayUI();
       if (currentTab === 'home') renderHome();
       if (currentTab === 'customers') renderCustomers();
@@ -2085,6 +2167,9 @@
       if (!s.reservations) s.reservations = [];
       if (!s.tax_rates || s.tax_rates.length === 0) s.tax_rates = [{ id: 'tax1', tax_rate: 10, effective_start_date: '2019-10-01', effective_end_date: null, rounding_method: 'floor', created_at: '2019-10-01T00:00:00' }];
       if (!s.settings) s.settings = {};
+      if (typeof s.settings.last_backup_at !== 'string') s.settings.last_backup_at = '';
+      if (!s.products) s.products = [];
+      if (!s.visit_products) s.visit_products = [];
       if (!s.settings.tax_display_mode) s.settings.tax_display_mode = 'inclusive';
       if (!s.settings.default_tax_input_mode) s.settings.default_tax_input_mode = 'inclusive';
       if (!s.settings.last_reservation_view) s.settings.last_reservation_view = 'day';
@@ -2101,20 +2186,153 @@
       return s;
     }
 
+    // 保存に成功した時点の内容を保持し、失敗時はフォームを残して集計を戻す。
+    const savedRaw = new Map();
+    let savedSnapshot = '';
+    const byId = id => document.getElementById(id);
+    const isRecord = x => !!x && typeof x === 'object' && !Array.isArray(x);
+    const validId = id => typeof id === 'string' && /^[a-zA-Z0-9_.:-]+$/.test(id);
+    const validDay = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d)
+      && formatDateYMD(new Date(d + 'T00:00:00')) === d;
+    const validTime = t => typeof t === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t);
+
+    function checkedWorld(config) {
+      if (!isRecord(config)) throw Error('設定');
+      const cfg = { ...DEFAULT_WORLD_CONFIG, ...config };
+      for (const [key, initial] of Object.entries(DEFAULT_WORLD_CONFIG)) {
+        if (typeof cfg[key] !== typeof initial) throw Error('設定');
+      }
+      if (![cfg.theme, cfg.density, cfg.icon_style, cfg.accent].every(validId)) throw Error('テーマ');
+      for (const src of [cfg.custom_avatar, cfg.custom_logo]) {
+        if (src && !/^data:image\/(png|jpeg|webp|gif);base64,[a-zA-Z0-9+/=]+$/.test(src)) throw Error('画像');
+      }
+      return cfg;
+    }
+
+    function checkedState(data) {
+      if (!isRecord(data) || (data.settings != null && !isRecord(data.settings)) ||
+          (data.settings?.business_hours != null && !isRecord(data.settings.business_hours))) throw Error('設定');
+      for (const key of ['customers','visits','menus','visit_items','products','visit_products','reservations','tax_rates']) {
+        if (!(key in data) && ['products','visit_products','reservations','tax_rates'].includes(key)) continue;
+        const rows = data[key], ids = new Set();
+        if (!Array.isArray(rows)) throw Error(key);
+        for (const row of rows) {
+          if (!isRecord(row) || !validId(row.id) || ids.has(row.id)) throw Error(key);
+          ids.add(row.id);
+        }
+      }
+      if (data.version === 3 && ['products','visit_products','reservations','tax_rates','settings'].some(k => !(k in data))) throw Error('保存項目');
+      const s = migrateState(data);
+      delete s.world_config;
+      for (const c of [...s.customers,...s.menus,...s.products]) {
+        if (typeof c.name !== 'string' || (c.furigana != null && typeof c.furigana !== 'string')) throw Error('名前');
+      }
+      for (const m of [...s.menus,...s.products]) {
+        if (!Number.isFinite(m.default_price) || (m.duration_minutes != null && !Number.isFinite(m.duration_minutes))) throw Error('価格');
+      }
+      for (const r of s.reservations) {
+        if (!validDay(r.reservation_date) || !validTime(r.start_time) || !validTime(r.end_time) ||
+            !validId(r.customer_id) || (r.linked_visit_id && !validId(r.linked_visit_id)) ||
+            !Object.prototype.hasOwnProperty.call(STATUS_STYLES,r.reservation_status) || !Array.isArray(r.menu_ids || []) ||
+            !(r.menu_ids || []).every(validId) || !Array.isArray(r.menu_names_snapshot || []) ||
+            !Number.isFinite(r.duration_minutes) || !Number.isFinite(r.planned_amount)) throw Error('予約');
+      }
+      for (const v of s.visits) {
+        if ((v.service_minutes != null && !Number.isFinite(v.service_minutes)) || !validId(v.customer_id) || (v.reservation_id && !validId(v.reservation_id)) ||
+            typeof v.visit_date !== 'string' || !validDay(v.visit_date.slice(0,10)) ||
+            !/^\d{4}-\d\d-\d\d(T\d\d:\d\d(:\d\d(\.\d+)?)?)?$/.test(v.visit_date) ||
+            (v.visit_date.length > 10 && !validTime(v.visit_date.slice(11,16))) ||
+            ![v.total_amount,v.tax_inclusive_amount,v.tax_exclusive_amount,v.tax_amount,v.tax_rate,v.technical_total].every(Number.isFinite) ||
+            (v.next_visit_memo != null && typeof v.next_visit_memo !== 'string')) throw Error('売上');
+      }
+      for (const row of [...s.visits,...s.reservations]) {
+        if (row.booking_type && !['指名','フリー'].includes(row.booking_type)) throw Error('担当');
+        if (row.customer_type && !['新規','リピーター'].includes(row.customer_type)) throw Error('区分');
+      }
+      for (const it of [...s.visit_items,...s.visit_products]) {
+        if (!validId(it.visit_id) || ![it.unit_price,it.subtotal,it.quantity ?? 1].every(Number.isFinite)) throw Error('明細');
+      }
+      for (const t of s.tax_rates) {
+        if (!validDay(t.effective_start_date) || (t.effective_end_date && !validDay(t.effective_end_date)) ||
+            !Number.isFinite(t.tax_rate) || t.tax_rate < 0 || !Object.prototype.hasOwnProperty.call(ROUNDING_LABELS,t.rounding_method)) throw Error('税率');
+      }
+      return s;
+    }
+
+    function showRecovery() {
+      byId('recovery').classList.remove('hidden');
+      document.querySelectorAll('main,aside,nav').forEach(el => el.inert = true);
+      byId('recovery-download').disabled = savedRaw.get(STORAGE_KEY) == null;
+    }
+
+    function commitStorage(entries) {
+      const changed = [];
+      let message = '保存できません。空き容量とブラウザ設定を確認し、バックアップを取ってください。';
+      try {
+        // 他のタブでの変更を古い内容で上書きしない。
+        for (const [key] of entries) {
+          if (!savedRaw.has(key) || localStorage.getItem(key) !== savedRaw.get(key)) {
+            message = '保存先が変更されました。入力を控え、再読み込みしてください。';
+            throw Error('conflict');
+          }
+        }
+        for (const [key,value] of entries) {
+          if (value === savedRaw.get(key)) continue;
+          if (value === null) localStorage.removeItem(key);
+          else localStorage.setItem(key, value);
+          changed.push(key);
+        }
+        for (const [key,value] of entries) savedRaw.set(key,value);
+        return true;
+      } catch (error) {
+        try {
+          for (const key of changed.reverse()) {
+            const old = savedRaw.get(key);
+            if (old === null) localStorage.removeItem(key);
+            else localStorage.setItem(key, old);
+          }
+        } catch (rollbackError) {
+          showRecovery();
+          message = '保存を元に戻せません。再読み込みし、保存内容を確認してください。';
+        }
+        showToast(message);
+        return false;
+      }
+    }
+
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.customers && parsed.visits) { state = migrateState(parsed); return; }
-        }
-      } catch (e) {}
-      state = createInitialData();
-      saveState();
+        for (const key of [STORAGE_KEY,WORLD_CONFIG_KEY,DRAFT_KEY]) savedRaw.set(key, localStorage.getItem(key));
+        const raw = savedRaw.get(STORAGE_KEY), config = savedRaw.get(WORLD_CONFIG_KEY);
+        if (config !== null) worldConfig = checkedWorld(JSON.parse(config));
+        state = raw === null ? migrateState(createInitialData()) : checkedState(JSON.parse(raw));
+        savedSnapshot = JSON.stringify(state);
+        if (raw === null && !saveState()) throw Error('初回保存');
+        applyWorldConfig(worldConfig);
+        return true;
+      } catch (error) {
+        showRecovery();
+        return false;
+      }
     }
 
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      let invalid = false;
+      const next = JSON.stringify(state, (key,value) => {
+        if (typeof value === 'number' && !Number.isFinite(value)) invalid = true;
+        return value;
+      });
+      if (invalid) {
+        state = JSON.parse(savedSnapshot);
+        showToast('金額または時間が大きすぎます。入力を確認してください');
+        return false;
+      }
+      if (!commitStorage([[STORAGE_KEY,next]])) {
+        state = JSON.parse(savedSnapshot);
+        return false;
+      }
+      savedSnapshot = next;
+      return true;
     }
 
     function getActiveVisits() { return state.visits.filter(v => !v.is_cancelled); }
@@ -2224,7 +2442,7 @@
       const freeRate = visitCount > 0 ? (freeCount / visitCount) * 100 : 0;
       const nomSalesRate = totalSales > 0 ? (nomSales / totalSales) * 100 : 0;
 
-      const menuMap = {};
+      const menuMap = Object.create(null);
       items.forEach(it => {
         const key = it.menu_name_snapshot;
         if (!menuMap[key]) menuMap[key] = { name: key, category: it.category_snapshot, sales: 0, count: 0 };
@@ -2347,12 +2565,71 @@
       if (tab === 'settings') renderSettings();
 
       if (worldConfig && worldConfig.sound) playRetroSound('click');
-      lucide.createIcons();
+      window.lucide?.createIcons();
       window.scrollTo({ top: 0, behavior: (worldConfig && worldConfig.transitions) ? 'smooth' : 'auto' });
     }
 
     // ==================== 1. HOME RENDER ====================
+    // JSTの暦日で計算し、同日中の分割会計は周期に含めない。
+    const dayNumber = ymd => Date.parse(ymd.slice(0,10) + 'T00:00:00Z') / 86400000;
+
+    function reunionRows() {
+      const now = formatDateTimeLocal(getJSTNow());
+      const today = dayNumber(now);
+      const booked = new Set(state.reservations.filter(r =>
+        !r.linked_visit_id && ['予約確定','仮予約','来店済み'].includes(r.reservation_status) &&
+        r.reservation_date + 'T' + r.end_time >= now).map(r => r.customer_id));
+      const histories = new Map();
+      for (const v of getActiveVisits()) {
+        const day = dayNumber(v.visit_date);
+        if (day > today || booked.has(v.customer_id)) continue;
+        if (!histories.has(v.customer_id)) histories.set(v.customer_id,new Set());
+        histories.get(v.customer_id).add(day);
+      }
+      const rows = [];
+      for (const c of state.customers) {
+        const dates = histories.get(c.id);
+        if (!dates || dates.size < 2) continue;
+        const last = Math.max(...dates);
+        const interval = Math.round((last - Math.min(...dates))/(dates.size - 1));
+        const due = last + interval, late = today - due;
+        const label = late >= 30 ? '長期未訪問' : late >= 14 ? '再会待ち' : late >= -7 ? '再会の予感' : '順調';
+        const color = late >= 30 ? 'bg-rose-100 text-rose-800' : late >= 14 ? 'bg-orange-100 text-orange-800' :
+          late >= -7 ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-800';
+        rows.push({c,interval,late,label,color,expected:new Date(due*86400000).toISOString().slice(0,10)});
+      }
+      return rows.sort((a,b) => b.late - a.late);
+    }
+
+    function renderReunion() {
+      const rows = reunionRows();
+      const count = rows.filter(r => r.late >= -7).length;
+      const list = rows.map(({c,interval,late,label,color,expected}) => `
+        <div class="flex items-center justify-between gap-2 py-2.5 border-t border-[#d6c7b2]">
+          <button class="text-left min-w-0 flex-1 space-y-1" onclick="showCustomer('${c.id}')">
+            <span class="flex flex-wrap items-center gap-2"><b class="text-sm">${escapeHtml(c.name)}</b>
+              <span class="font-bold rounded px-1.5 py-0.5 ${color}">${label}</span></span>
+            <span class="block text-stone-600">平均${interval}日 ・ 目安 ${expected}</span>
+            <span class="block font-bold">${late === 0 ? '本日が目安' : late > 0 ? `目安から${late}日経過` : `あと${-late}日`}</span>
+          </button>
+          <button class="rounded bg-[#2a2018] text-amber-300 px-3 py-2.5 font-bold" onclick="openReservationModal(null,'${late > 0 ? formatDateYMD(getJSTNow()) : expected}','${c.id}')">＋ 予約</button>
+        </div>`);
+      byId('reunion').innerHTML = `<div class="flex items-center justify-between gap-2">
+        <h3 class="font-pixel text-base flex gap-2 items-center"><i data-lucide="scroll" class="w-4 h-4 text-amber-700"></i>再会クエスト</h3>
+        <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2 py-1 rounded">7日以内・経過 ${count}名</span></div>
+        <p class="text-xs text-stone-600">来店日が2日以上ある方の平均周期から予測。次回予約がある方は除外します。</p>
+        <div class="text-xs">${count ? list.slice(0,Math.min(3,count)).join('') : '<p class="py-2">今は再来店の目安が近い方はいません。</p>'}
+        ${list.length > Math.min(3,count) ? `<details><summary class="cursor-pointer font-bold text-amber-900 py-2">残りの予測を見る（${list.length-Math.min(3,count)}名）</summary><div class="max-h-80 overflow-y-auto">${list.slice(Math.min(3,count)).join('')}</div></details>` : ''}</div>`;
+    }
+
+    function showCustomer(id) {
+      switchTab('customers',{customerId:id});
+      byId('cust-detail-panel').scrollIntoView({block:'start'});
+    }
+
     function renderHome() {
+      renderBackupStatus();
+      renderReunion();
       const now = getJSTNow();
       const todayYMD = formatDateYMD(now);
       const nowHM = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
@@ -2477,7 +2754,7 @@
             </div>
           `;
         }).join('');
-      lucide.createIcons();
+      window.lucide?.createIcons();
     }
 
     function openCustomerFromVisit(customerId, visitId) {
@@ -2486,7 +2763,7 @@
     }
 
     // ==================== 2. RESERVATIONS (クエスト掲示板) ====================
-    function setReservationView(view) { state.settings.last_reservation_view = view; saveState(); renderReservations(); }
+    function setReservationView(view) { state.settings.last_reservation_view = view; if (!saveState()) return; renderReservations(); }
     function jumpReservationToday() { document.getElementById('res-anchor-date').value = formatDateYMD(getJSTNow()); renderReservations(); }
     function shiftReservationDate(dir) {
       const input = document.getElementById('res-anchor-date');
@@ -2514,7 +2791,8 @@
         document.getElementById('res-range-count').textContent = `${list.length}件の予約`;
         body.innerHTML = list.length === 0
           ? `<div class="py-8 text-center space-y-2"><p class="text-sm text-stone-500">この日の予約はまだありません。</p><button onclick="openReservationModal(null, '${anchorStr}')" class="rpg-btn-gold px-4 py-2 rounded text-xs">＋ この日に予約を追加</button></div>`
-          : `<div class="space-y-2">${list.map(r => renderReservationCardHTML(r)).join('')}</div>`;
+          : `<div class="space-y-2" id="day-bookings">${list.map(r => renderReservationCardHTML(r)).join('')}</div>`;
+        updateTimeMarker();
       } else if (view === 'week') {
         const dow = (anchor.getDay() + 6) % 7;
         const mon = new Date(anchor); mon.setDate(mon.getDate() - dow);
@@ -2557,7 +2835,20 @@
         }
         body.innerHTML = `<div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-stone-600 mb-1"><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div class="text-sky-700">土</div><div class="text-rose-700">日</div></div><div class="grid grid-cols-7 gap-1">${cells}</div>`;
       }
-      lucide.createIcons();
+      window.lucide?.createIcons();
+    }
+
+    function updateTimeMarker() {
+      byId('time-marker')?.remove();
+      const now = formatDateTimeLocal(getJSTNow());
+      if (state.settings.last_reservation_view !== 'day' || byId('res-anchor-date').value !== now.slice(0,10)) return;
+      const box = byId('day-bookings') || byId('res-calendar-body');
+      const next = [...box.querySelectorAll('[data-start]')].find(el => el.dataset.start > now.slice(11));
+      const line = document.createElement('div');
+      line.id = 'time-marker';
+      line.className = 'flex gap-2 items-center text-xs font-bold text-rose-700 py-1';
+      line.innerHTML = `現在 ${now.slice(11).replace(/^0/,'')}<span class="flex-1 border-t-2 border-rose-500"></span>`;
+      box.insertBefore(line,next || null);
     }
 
     function renderReservationCardHTML(r) {
@@ -2565,7 +2856,7 @@
       const cust = state.customers.find(c => c.id === r.customer_id);
       const cname = cust ? cust.name : (r.customer_name_snapshot || 'お客様');
       return `
-        <div onclick="openReservationDetailModal('${r.id}')" class="p-3 rounded border-2 cursor-pointer flex items-center justify-between gap-2 ${st.bg}">
+        <div data-start="${r.start_time}" onclick="openReservationDetailModal('${r.id}')" class="p-3 rounded border-2 cursor-pointer flex items-center justify-between gap-2 ${st.bg}">
           <div class="min-w-0 space-y-0.5">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="font-bold text-sm tabular-nums text-[#2a2018]">${r.start_time} 〜 ${r.end_time}</span>
@@ -2643,6 +2934,18 @@
       resFormBookingType = type;
       document.getElementById('rf-book-nom').className = type === '指名' ? 'flex-1 py-1.5 rounded text-xs font-bold border-2 bg-indigo-700 text-white border-indigo-900' : 'flex-1 py-1.5 rounded text-xs font-bold border-2 bg-white text-stone-600 border-stone-300';
       document.getElementById('rf-book-free').className = type === 'フリー' ? 'flex-1 py-1.5 rounded text-xs font-bold border-2 bg-amber-600 text-white border-amber-800' : 'flex-1 py-1.5 rounded text-xs font-bold border-2 bg-white text-stone-600 border-stone-300';
+    }
+
+    function extendReservation() {
+      const input = byId('rf-duration');
+      const duration = Math.max(15,Number(input.value) || 60) + 30;
+      if (exceedsDay(byId('rf-start').value,duration)) { showToast('日付をまたぐ延長はできません'); return; }
+      input.value = duration;
+      onReservationTimeOrDurationChange();
+    }
+    function exceedsDay(time,mins) {
+      const [h,m] = time.split(':').map(Number);
+      return h*60 + m + mins > 1440;
     }
 
     function setResQuickTime(t) { document.getElementById('rf-start').value = t; onReservationTimeOrDurationChange(); }
@@ -2748,7 +3051,10 @@
       const dur = Math.max(15, Number(document.getElementById('rf-duration').value) || 60);
       const end = addMinutesToTime(start, dur);
 
-      if (!cid || !rdate || !start) { showToast('顧客・予約日・開始時刻は必須です'); return; }
+      if (!cid || !validDay(rdate) || !validTime(start)) { showToast('顧客・予約日・開始時刻は必須です'); return; }
+      if (exceedsDay(start,dur) || !Number.isInteger(dur)) { showToast('施術時間を当日中に収まる分数で入力してください'); return; }
+      const linked = state.reservations.find(r => r.id === id && r.linked_visit_id);
+      if (linked && linked.customer_id !== cid) { showToast('会計済みの顧客変更は売上編集から行ってください'); return; }
       if (resFormMenus.length === 0) { showToast('施術メニューを1つ以上選択してください'); return; }
       const statusVal = document.getElementById('rf-status').value;
       if (statusVal !== 'キャンセル' && statusVal !== '無断キャンセル') {
@@ -2783,6 +3089,7 @@
         state.reservations.push(savedRes);
       }
       const syncCb = document.getElementById('rf-sync-gcal');
+      if (!saveState()) return;
       const shouldOpenGcal = !!(syncCb && syncCb.checked && savedRes);
       const gcalUrl = shouldOpenGcal ? buildReservationGoogleCalUrl(savedRes) : '';
       let gcalOpened = false;
@@ -2793,10 +3100,11 @@
         } catch (e) {}
       }
 
-      saveState(); playRetroSound('save'); closeModal('modal-reservation');
+      playRetroSound('save'); closeModal('modal-reservation');
       if (currentTab === 'reservations') renderReservations();
       if (currentTab === 'home') renderHome();
       if (currentTab === 'sales') renderSalesList();
+      if (currentTab === 'customers') renderCustomers();
 
       if (shouldOpenGcal && !gcalOpened && savedRes) {
         openReservationDetailModal(savedRes.id);
@@ -2857,12 +3165,13 @@
         ${linkedVisit ? `<div class="bg-amber-100 border-2 border-amber-500 rounded p-2.5 text-xs font-bold text-amber-950 flex items-center justify-between gap-2"><span>✓ この予約は売上登録済みです（確定: ${yen(getVisitDisplayAmount(linkedVisit))}）</span><button onclick="closeModal('modal-res-detail'); openSaleFormModal('${linkedVisit.id}')" class="px-2.5 py-1 rounded bg-[#2a2018] text-amber-300">売上を編集</button></div>` : ''}
         <div class="space-y-2 text-sm">
           <div class="flex justify-between"><span class="text-stone-500">日時</span><span class="font-bold">${formatJPDate(r.reservation_date)} ${r.start_time} 〜 ${r.end_time} (${r.duration_minutes}分)</span></div>
-          <div class="flex justify-between items-center"><span class="text-stone-500">お客様</span><div class="flex items-center gap-2"><span class="font-bold">${escapeHtml(cname)}</span>${cust ? `<button onclick="closeModal('modal-res-detail'); switchTab('customers', {customerId:'${cust.id}'})" class="text-xs text-amber-800 underline font-bold">カルテを見る</button>` : ''}</div></div>
+          <div class="flex justify-between items-center"><span class="text-stone-500">お客様</span><div class="flex items-center gap-2"><span class="font-bold">${escapeHtml(cname)}</span>${cust ? `<button onclick="closeModal('modal-res-detail'); showCustomer('${cust.id}')" class="text-xs text-amber-800 underline font-bold">カルテを見る</button>` : ''}</div></div>
           <div class="flex justify-between"><span class="text-stone-500">メニュー / 担当</span><span class="font-bold">${escapeHtml((r.menu_names_snapshot || []).join('・'))} (${r.booking_type})</span></div>
           <div class="flex justify-between"><span class="text-stone-500">予定金額</span><span class="font-bold tabular-nums">${yen(r.planned_amount)}</span></div>
           <div class="flex justify-between items-center"><span class="text-stone-500">ステータス</span><span class="px-2 py-0.5 rounded text-xs font-bold ${st.badge}">${r.reservation_status}</span></div>
           ${r.memo ? `<div class="bg-white border border-[#d6c7b2] rounded p-2 text-xs">メモ: ${escapeHtml(r.memo)}</div>` : ''}
         </div>
+        ${cust ? reservationHistory(cust,r) : ''}
         <div class="bg-sky-50 p-2.5 rounded border border-sky-200 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-sky-900">Googleカレンダー連携</span>
@@ -2893,7 +3202,7 @@
         </div>
       `;
       openModal('modal-res-detail');
-      lucide.createIcons();
+      window.lucide?.createIcons();
     }
 
     function changeReservationStatus(resId, newStatus) {
@@ -2902,19 +3211,25 @@
       if (newStatus === 'キャンセル' || newStatus === '無断キャンセル') {
         openConfirmModal(`予約の${newStatus}`, `${r.customer_name_snapshot}様の予約（${r.reservation_date} ${r.start_time}）を「${newStatus}」に変更しますか？\n※顧客情報や過去の来店履歴は削除されません。`, () => {
           r.reservation_status = newStatus; r.updated_at = formatDateTimeLocal(getJSTNow());
-          saveState(); closeModal('modal-res-detail'); showToast(`ステータスを「${newStatus}」にしました`);
+          if (!saveState()) return; closeModal('modal-res-detail'); showToast(`ステータスを「${newStatus}」にしました`);
           if (currentTab === 'reservations') renderReservations();
           if (currentTab === 'home') renderHome();
+          if (currentTab === 'customers') renderCustomers();
         });
         return;
       }
+      if (['キャンセル','無断キャンセル'].includes(r.reservation_status) &&
+          getPeakConcurrentReservations(r.reservation_date,r.start_time,r.end_time,resId).peak >= getMaxConcurrentSlots()) {
+        showToast('同時予約の上限に達しています。予約変更から時間を調整してください'); return;
+      }
       r.reservation_status = newStatus; r.updated_at = formatDateTimeLocal(getJSTNow());
-      saveState();
+      if (!saveState()) return;
       if (newStatus === '施術完了') { closeModal('modal-res-detail'); openSaleFromReservation(resId); }
       else {
         openReservationDetailModal(resId);
         if (currentTab === 'reservations') renderReservations();
         if (currentTab === 'home') renderHome();
+        if (currentTab === 'customers') renderCustomers();
         showToast(`ステータスを「${newStatus}」にしました`);
       }
     }
@@ -2974,7 +3289,7 @@
             <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400 shrink-0"></i>
           </div>`;
       }).join('');
-      renderCustomerDetail(); lucide.createIcons();
+      renderCustomerDetail(); window.lucide?.createIcons();
     }
 
     function renderCustomerDateSearch() {
@@ -3033,8 +3348,8 @@
         ${cust.caution_memo ? `<div class="bg-rose-50 border-2 border-rose-400 rounded p-3"><div class="text-xs font-bold text-rose-700 mb-0.5">アレルギー・注意事項</div><p class="text-sm text-rose-900">${escapeHtml(cust.caution_memo)}</p></div>` : ''}
         <div class="bg-white border border-[#d6c7b2] rounded p-3"><div class="text-xs font-bold text-stone-600 mb-1">顧客情報・髪質・施術メモ</div><p class="text-sm text-[#2a2018] whitespace-pre-wrap">${escapeHtml(cust.customer_memo || '（メモなし）')}</p></div>
         <div class="space-y-1.5"><h4 class="font-pixel text-sm text-[#2a2018]">予約履歴（${stats.reservations.length}件）</h4>${stats.reservations.length === 0 ? `<p class="text-xs text-stone-500">予約履歴はありません。</p>` : stats.reservations.map(r => { const st = STATUS_STYLES[r.reservation_status] || STATUS_STYLES['予約確定']; return `<div onclick="openReservationDetailModal('${r.id}')" class="p-2 bg-white border border-[#d6c7b2] rounded flex items-center justify-between gap-2 text-xs cursor-pointer hover:border-sky-500"><div><span class="font-bold">${r.reservation_date} ${r.start_time}</span><span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold ${st.badge}">${r.reservation_status}</span><span class="ml-1.5 text-stone-600">${escapeHtml((r.menu_names_snapshot || []).join('・'))}</span></div><span class="font-bold tabular-nums">${yen(r.planned_amount)}</span></div>`; }).join('')}</div>
-        <div class="space-y-2"><h4 class="font-pixel text-sm text-[#2a2018]">来店・売上履歴（${stats.visits.length}件）</h4>${stats.visits.length === 0 ? `<p class="text-xs text-stone-500">まだ来店履歴がありません。</p>` : stats.visits.map(v => { const items = state.visit_items.filter(it => it.visit_id === v.id).map(it => it.menu_name_snapshot).join('・'); return `<div onclick="openSaleDetailModal('${v.id}')" class="p-3 bg-white border-2 border-[#d6c7b2] hover:border-amber-600 rounded cursor-pointer space-y-1"><div class="flex items-center justify-between gap-2 flex-wrap"><div class="flex items-center gap-1.5 flex-wrap"><span class="font-bold text-sm text-[#2a2018]">${v.visit_date.replace('T', ' ')}</span><span class="text-[10px] px-1.5 py-0.5 rounded font-bold ${v.booking_type === '指名' ? 'bg-indigo-100 text-indigo-800' : 'bg-stone-200 text-stone-700'}">${v.booking_type}</span><span class="text-[10px] px-1.5 py-0.5 rounded font-bold ${v.customer_type === '新規' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">${v.customer_type}</span></div><div class="text-right tabular-nums"><div class="font-bold text-sm text-[#2a2018]">${state.settings.tax_display_mode === 'exclusive' ? '税別' : '税込'} ${yen(getVisitDisplayAmount(v))}</div><div class="text-[10px] text-stone-500">${state.settings.tax_display_mode === 'exclusive' ? `税込 ${yen(v.tax_inclusive_amount ?? v.total_amount)}` : `税別 ${yen(v.tax_exclusive_amount)}`} / 税 ${yen(v.tax_amount)} (${v.tax_rate || 10}%)</div></div></div><div class="text-xs font-medium text-amber-900">${escapeHtml(items || '店販のみ')}</div>${v.treatment_memo ? `<div class="text-xs text-stone-600">${escapeHtml(v.treatment_memo)}</div>` : ''}</div>`; }).join('')}</div>`;
-      lucide.createIcons();
+        <div class="space-y-2"><h4 class="font-pixel text-sm text-[#2a2018]">来店・売上履歴（${stats.visits.length}件）</h4>${stats.visits.length === 0 ? `<p class="text-xs text-stone-500">まだ来店履歴がありません。</p>` : stats.visits.map(v => { const items = state.visit_items.filter(it => it.visit_id === v.id).map(it => it.menu_name_snapshot).join('・'); return `<div onclick="openSaleDetailModal('${v.id}')" class="p-3 bg-white border-2 border-[#d6c7b2] hover:border-amber-600 rounded cursor-pointer space-y-1"><div class="flex items-center justify-between gap-2 flex-wrap"><div class="flex items-center gap-1.5 flex-wrap"><span class="font-bold text-sm text-[#2a2018]">${v.visit_date.replace('T', ' ')}</span><span class="text-[10px] px-1.5 py-0.5 rounded font-bold ${v.booking_type === '指名' ? 'bg-indigo-100 text-indigo-800' : 'bg-stone-200 text-stone-700'}">${v.booking_type}</span><span class="text-[10px] px-1.5 py-0.5 rounded font-bold ${v.customer_type === '新規' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">${v.customer_type}</span></div><div class="text-right tabular-nums"><div class="font-bold text-sm text-[#2a2018]">${state.settings.tax_display_mode === 'exclusive' ? '税別' : '税込'} ${yen(getVisitDisplayAmount(v))}</div><div class="text-[10px] text-stone-500">${state.settings.tax_display_mode === 'exclusive' ? `税込 ${yen(v.tax_inclusive_amount ?? v.total_amount)}` : `税別 ${yen(v.tax_exclusive_amount)}`} / 税 ${yen(v.tax_amount)} (${v.tax_rate ?? 10}%)</div></div></div><div class="text-xs font-medium text-amber-900">${escapeHtml(items || '店販のみ')}</div>${v.treatment_memo ? `<div class="text-xs text-stone-600">${escapeHtml(v.treatment_memo)}</div>` : ''}</div>`; }).join('')}</div>`;
+      window.lucide?.createIcons();
     }
 
     function openCustomerModal(customerId = null) {
@@ -3066,7 +3381,7 @@
       let savedId = id;
       if (id) { const idx = state.customers.findIndex(c => c.id === id); if (idx !== -1) state.customers[idx] = { ...state.customers[idx], ...payload }; }
       else { savedId = uuid(); state.customers.unshift({ id: savedId, ...payload, created_at: nowIso }); }
-      saveState(); playRetroSound('save'); closeModal('modal-customer');
+      if (!saveState()) return; playRetroSound('save'); closeModal('modal-customer');
       showToast(id ? 'カルテを更新しました' : '新しい仲間（顧客）を登録しました！', true);
       if (quickCustomerReturnToSale) { quickCustomerReturnToSale = false; populateSaleCustomerSelect(savedId); onSaleCustomerSelected(); }
       else if (quickCustomerReturnToRes) { quickCustomerReturnToRes = false; populateReservationCustomerSelect(savedId); onReservationCustomerSelected(); }
@@ -3080,7 +3395,7 @@
         state.visits.forEach(v => { if (v.customer_id === customerId && !v.customer_name_snapshot) v.customer_name_snapshot = cust.name; });
         state.customers = state.customers.filter(c => c.id !== customerId);
         if (selectedCustomerId === customerId) selectedCustomerId = null;
-        saveState(); renderCustomers(); renderHome(); showToast('顧客カルテを削除しました');
+        if (!saveState()) return; renderCustomers(); renderHome(); showToast('顧客カルテを削除しました');
       });
     }
 
@@ -3164,7 +3479,7 @@
         </div>
         <div class="grid grid-cols-7 gap-1">${cells}</div>
       `;
-      lucide.createIcons();
+      window.lucide?.createIcons();
     }
 
     function renderSalesList() {
@@ -3258,12 +3573,12 @@
             </div>
             <div class="text-right shrink-0">
               <div class="font-bold text-base text-[#2a2018] tabular-nums">${yen(getVisitDisplayAmount(v))}</div>
-              <div class="text-[10px] text-stone-400 tabular-nums">${modeLabel} / 税${v.tax_rate || 10}% (${yen(v.tax_amount)})</div>
+              <div class="text-[10px] text-stone-400 tabular-nums">${modeLabel} / 税${v.tax_rate ?? 10}% (${yen(v.tax_amount)})</div>
             </div>
           </div>
         `;
       }).join('');
-      lucide.createIcons();
+      window.lucide?.createIcons();
     }
 
     // ==================== SALE FORM ====================
@@ -3275,7 +3590,37 @@
 
     function openQuickCustomerFromSale() { quickCustomerReturnToSale = true; openCustomerModal(null); }
 
-    function openSaleFormModal(visitId = null, presetCustomerId = null, fromReservation = null, presetDateYMD = '') {
+    function refreshDraftList(drafts,selected) {
+      byId('draft-tools').classList.toggle('hidden', !drafts.length);
+      byId('draft-list').innerHTML = '<option value="">下書きを選択</option>' + drafts.map(d => {
+        const name = state.customers.find(c => c.id === d.customer_id)?.name || '顧客未選択';
+        return `<option value="${d.draft_id}">${escapeHtml(name)} ・ ${escapeHtml(d.visit_date.replace('T',' '))}${d.reservation_id ? '（予約）' : ''}</option>`;
+      }).join('');
+      byId('draft-list').value = selected || '';
+    }
+
+    function openSaleFormModal(visitId = null, presetCustomerId = null, fromReservation = null, presetDateYMD = '', requestedDraft = '') {
+      openingSale = true;
+      draftFailed = false;
+      const drafts = readDrafts();
+      const salesDay = presetDateYMD || (currentTab === 'sales' && salesViewMode === 'day' ? byId('sales-filter-day').value : '');
+      const draft = !visitId && drafts.find(d => {
+        if (requestedDraft) return d.draft_id === requestedDraft;
+        if (fromReservation) return d.reservation_id === fromReservation.id && d.customer_id === fromReservation.customer_id;
+        return !d.reservation_id && (!presetCustomerId || d.customer_id === presetCustomerId) &&
+          (!salesDay || d.visit_date.slice(0,10) === salesDay);
+      });
+      activeDraft = draft?.draft_id || uuid();
+      if (draft?.reservation_id) {
+        fromReservation = state.reservations.find(r => r.id === draft.reservation_id);
+        if (!fromReservation || fromReservation.linked_visit_id) {
+          openingSale = false;
+          showToast('元の予約が見つからないか、会計済みです。予約帳を確認してください');
+          return;
+        }
+      }
+      refreshDraftList(visitId ? [] : drafts,draft?.draft_id);
+      byId('clear-draft').textContent = visitId || fromReservation ? '元に戻す' : '入力をクリア';
       const visit = visitId ? state.visits.find(v => v.id === visitId) : null;
       document.getElementById('modal-sale-title').textContent = visit ? '売上記録を編集' : (fromReservation ? '予約から売上を確定' : '売上・施術を登録');
       document.getElementById('sf-id').value = visit ? visit.id : '';
@@ -3309,7 +3654,7 @@
         document.getElementById('sf-payment').value = visit.payment_method || '現金';
         document.getElementById('sf-treatment-memo').value = visit.treatment_memo || '';
         document.getElementById('sf-next-memo').value = visit.next_visit_memo || '';
-      } else if (fromReservation) {
+      } else if (fromReservation && !draft) {
         document.getElementById('sf-date').value = `${fromReservation.reservation_date}T${fromReservation.start_time}`;
         populateSaleCustomerSelect(fromReservation.customer_id);
         saleFormBookingType = fromReservation.booking_type || '指名';
@@ -3328,9 +3673,7 @@
           effectivePresetDate = document.getElementById('sales-filter-day').value || '';
         }
         const nowTimePart = formatDateTimeLocal(getJSTNow()).slice(11, 16);
-        let draft = null;
-        try { const raw = localStorage.getItem(DRAFT_KEY); if (raw) draft = JSON.parse(raw); } catch (e) {}
-        if (draft && !presetCustomerId && !effectivePresetDate) {
+        if (draft) {
           document.getElementById('sf-date').value = draft.visit_date || formatDateTimeLocal(getJSTNow());
           populateSaleCustomerSelect(draft.customer_id || '');
           saleFormBookingType = draft.booking_type || '指名';
@@ -3352,7 +3695,10 @@
 
       setSaleBookingType(saleFormBookingType); setSaleTaxInputMode(saleFormTaxInputMode);
       onSaleCustomerSelected(); renderSaleMenuChips(); renderSaleSelectedItems(); recalcSaleTotals();
+      openingSale = false;
       openModal('modal-sale');
+      if (draft) showToast('下書きを再開しました。顧客・日時をご確認ください');
+      updateDraftStatus();
     }
 
     function setSaleTaxInputMode(mode) {
@@ -3371,20 +3717,80 @@
 
     function onSaleFormChange() { onSaleCustomerSelected(); recalcSaleTotals(); }
 
+    function priorVisits(id, at, excludeId) {
+      return getCustomerStats(id).visits.filter(v => v.id !== excludeId && v.visit_date.slice(0,16) <= at);
+    }
+
+    function reservationHistory(cust,r) {
+      const visits = priorVisits(cust.id,r.reservation_date + 'T' + r.start_time,r.linked_visit_id);
+      const last = visits[0];
+      const names = last && state.visit_items.filter(it => it.visit_id === last.id).map(it => it.menu_name_snapshot);
+      const days = last && dayNumber(formatDateYMD(getJSTNow())) - dayNumber(last.visit_date);
+      return `<div class="bg-white border-2 border-[#d6c7b2] p-3 rounded text-xs space-y-1.5 leading-relaxed">
+        <div class="font-pixel text-sm text-amber-900">前回カルテ ・ 過去${visits.length}回</div>
+        ${cust.caution_memo ? `<p class="text-rose-700 font-bold whitespace-pre-wrap">⚠ ${escapeHtml(cust.caution_memo)}</p>` : ''}
+        ${last ? `<div class="flex justify-between gap-2 font-bold">
+          <span>${last.visit_date.slice(0,10)}${days >= 0 ? `（${days}日前）` : ''}</span>
+          <span>税込 ${yen(last.tax_inclusive_amount)}</span></div>
+          <p>${escapeHtml(names.join('・') || '店販のみ')}</p>
+          <p class="whitespace-pre-wrap"><b>施術・薬剤　</b>${escapeHtml(last.treatment_memo || '記録なし')}</p>
+          <p class="whitespace-pre-wrap text-amber-900"><b>申し送り　</b>${escapeHtml(last.next_visit_memo || '記録なし')}</p>` :
+          '<p>以前の来店記録はありません。</p>'}
+        ${cust.customer_memo ? `<p class="whitespace-pre-wrap border-t pt-1">${escapeHtml(cust.customer_memo)}</p>` : ''}
+      </div>`;
+    }
+
+    function renderPreviousSale(previous) {
+      const box = byId('sale-history');
+      box.classList.toggle('hidden', !previous);
+      if (!previous) return;
+      const lines = state.visit_items.filter(i => i.visit_id === previous.id).map(item => ({
+        item, menu:state.menus.find(m => m.id === item.menu_id && m.is_active)
+      }));
+      const available = lines.filter(x => x.menu);
+      box.innerHTML = `<div class="flex flex-wrap justify-between gap-1 font-bold">
+          <span>前回の施術　${previous.visit_date.slice(0,10)}</span><span>会計（税込）${yen(previous.tax_inclusive_amount)}</span>
+        </div>
+        ${lines.length ? `<div class="text-stone-500">前回単価（${previous.tax_input_mode === 'exclusive' ? '税別' : '税込'}入力） → 現在の登録価格</div>` : '店販のみ'}
+        ${lines.map(({ item,menu }) => `<div class="flex flex-wrap justify-between gap-1">
+          <span>${escapeHtml(item.menu_name_snapshot)}${item.quantity > 1 ? ' ×' + item.quantity : ''}</span>
+          <span class="tabular-nums ${!menu || item.unit_price !== menu.default_price ? 'font-bold text-rose-700' : ''}">${yen(item.unit_price)} → ${menu ? yen(menu.default_price) : '提供終了'}</span>
+        </div>`).join('')}
+        ${available.length ? '<button type="button" id="repeat-menu" class="w-full py-2.5 rounded font-bold bg-[#2a2018] text-amber-300">前回と同じ施術を追加</button>' : ''}`;
+      if (!available.length) return;
+      byId('repeat-menu').onclick = () => {
+        const missing = available.filter(x => !saleFormMenus.some(m => m.menu_id === x.menu.id));
+        if (!missing.length) { showToast('前回の施術はすべて選択済みです'); return; }
+        const add = () => {
+          missing.forEach(({item,menu}) => saleFormMenus.push({menu_id:menu.id,name:menu.name,category:menu.category,
+            unit_price:menu.default_price, quantity:item.quantity || 1}));
+          renderSaleMenuChips(); renderSaleSelectedItems(); recalcSaleTotals();
+          showToast('未選択の施術を現在の価格で追加しました');
+        };
+        if (missing.some(x => x.item.unit_price !== x.menu.default_price) || previous.tax_input_mode !== saleFormTaxInputMode) {
+          openConfirmModal('前回と単価・入力方式が異なります',
+            `現在の登録価格（${saleFormTaxInputMode === 'exclusive' ? '税別' : '税込'}入力）で追加しますか？\n` +
+            missing.map(x => x.menu.name + '　' + yen(x.menu.default_price)).join('\n'),add);
+        } else add();
+      };
+    }
+
     function onSaleCustomerSelected() {
       const custId = document.getElementById('sf-customer').value;
       const visitDate = document.getElementById('sf-date').value;
       const visitId = document.getElementById('sf-id').value || null;
       const badge = document.getElementById('sf-customer-type-badge');
       const prevBox = document.getElementById('sf-prev-next-memo');
-      if (!custId) { badge.textContent = '顧客を選択してください'; badge.className = 'inline-block px-3 py-1 rounded text-xs font-bold bg-stone-200 text-stone-700'; prevBox.classList.add('hidden'); return; }
+      const previous = custId && visitDate && priorVisits(custId,visitDate,visitId)[0];
+      renderPreviousSale(previous);
+      if (!custId) { saveSaleDraft(); badge.textContent = '顧客を選択してください'; badge.className = 'inline-block px-3 py-1 rounded text-xs font-bold bg-stone-200 text-stone-700'; prevBox.classList.add('hidden'); return; }
       const cType = determineCustomerTypeForDate(custId, visitDate, visitId);
       badge.textContent = cType;
       badge.className = cType === '新規' ? 'inline-block px-3 py-1 rounded text-xs font-bold bg-emerald-600 text-white' : 'inline-block px-3 py-1 rounded text-xs font-bold bg-amber-600 text-white';
-      const stats = getCustomerStats(custId), cust = state.customers.find(c => c.id === custId);
+      const cust = state.customers.find(c => c.id === custId);
       let alerts = [];
       if (cust && cust.caution_memo) alerts.push(`⚠ 注意事項: ${cust.caution_memo}`);
-      if (stats.latestNextMemo && !visitId) alerts.push(`📌 前回の次回メモ: ${stats.latestNextMemo}`);
+      if (previous?.next_visit_memo && !visitId) alerts.push(`📌 前回の次回メモ: ${previous.next_visit_memo}`);
       if (alerts.length > 0) { prevBox.innerHTML = alerts.map(a => `<div>${escapeHtml(a)}</div>`).join(''); prevBox.classList.remove('hidden'); }
       else prevBox.classList.add('hidden');
       saveSaleDraft();
@@ -3429,16 +3835,16 @@
 
     function renderSaleSelectedItems() {
       const mBox = document.getElementById('sf-selected-menus');
-      mBox.innerHTML = saleFormMenus.length === 0 ? `<div class="text-xs text-stone-400 italic py-1">上のメニューボタンをタップして追加してください</div>` : saleFormMenus.map((m, idx) => `<div class="flex items-center gap-2 bg-white border border-[#8c7355] rounded px-2.5 py-1.5"><span class="font-bold text-xs flex-1 truncate">${escapeHtml(m.name)}</span><input type="number" step="100" value="${m.unit_price}" oninput="saleFormMenus[${idx}].unit_price = Number(this.value)||0; recalcSaleTotals();" class="w-24 px-2 py-1 border border-stone-300 rounded text-xs text-right tabular-nums" /><span class="text-xs">円</span><button type="button" onclick="removeSaleMenu(${idx})" class="text-rose-600 hover:text-rose-800 text-xs font-bold px-1">✕</button></div>`).join('');
+      mBox.innerHTML = saleFormMenus.length === 0 ? `<div class="text-xs text-stone-400 italic py-1">上のメニューボタンをタップして追加してください</div>` : saleFormMenus.map((m, idx) => `<div class="flex items-center gap-2 bg-white border border-[#8c7355] rounded px-2.5 py-1.5"><span class="font-bold text-xs flex-1 truncate">${escapeHtml(m.name)}</span><input type="number" inputmode="numeric" step="100" value="${m.unit_price}" oninput="saleFormMenus[${idx}].unit_price = Number(this.value)||0; recalcSaleTotals();" class="w-24 px-2 py-1 border border-stone-300 rounded text-xs text-right tabular-nums" /><span class="text-xs">円</span><button type="button" onclick="removeSaleMenu(${idx})" class="text-rose-600 hover:text-rose-800 text-xs font-bold px-1">✕</button></div>`).join('');
       const pBox = document.getElementById('sf-selected-products');
-      pBox.innerHTML = saleFormProducts.map((p, idx) => `<div class="flex items-center gap-2 bg-white border border-emerald-600/40 rounded px-2.5 py-1.5"><span class="font-bold text-xs flex-1 truncate">${escapeHtml(p.name)}</span><input type="number" min="1" value="${p.quantity}" oninput="saleFormProducts[${idx}].quantity = Math.max(1, Number(this.value)||1); recalcSaleTotals();" class="w-12 px-1.5 py-1 border border-stone-300 rounded text-xs text-center tabular-nums" /><span class="text-xs">個</span><input type="number" step="100" value="${p.unit_price}" oninput="saleFormProducts[${idx}].unit_price = Number(this.value)||0; recalcSaleTotals();" class="w-20 px-2 py-1 border border-stone-300 rounded text-xs text-right tabular-nums" /><span class="text-xs">円</span><button type="button" onclick="removeSaleProduct(${idx})" class="text-rose-600 hover:text-rose-800 text-xs font-bold px-1">✕</button></div>`).join('');
+      pBox.innerHTML = saleFormProducts.map((p, idx) => `<div class="flex items-center gap-2 bg-white border border-emerald-600/40 rounded px-2.5 py-1.5"><span class="font-bold text-xs flex-1 truncate">${escapeHtml(p.name)}</span><input type="number" inputmode="numeric" min="1" value="${p.quantity}" oninput="saleFormProducts[${idx}].quantity = Math.max(1, Number(this.value)||1); recalcSaleTotals();" class="w-12 px-1.5 py-1 border border-stone-300 rounded text-xs text-center tabular-nums" /><span class="text-xs">個</span><input type="number" inputmode="numeric" step="100" value="${p.unit_price}" oninput="saleFormProducts[${idx}].unit_price = Number(this.value)||0; recalcSaleTotals();" class="w-20 px-2 py-1 border border-stone-300 rounded text-xs text-right tabular-nums" /><span class="text-xs">円</span><button type="button" onclick="removeSaleProduct(${idx})" class="text-rose-600 hover:text-rose-800 text-xs font-bold px-1">✕</button></div>`).join('');
     }
 
     function recalcSaleTotals() {
       const visitDate = (document.getElementById('sf-date').value || formatDateYMD(getJSTNow())).slice(0, 10);
       const visitId = document.getElementById('sf-id').value;
       const existingVisit = visitId ? state.visits.find(v => v.id === visitId) : null;
-      const taxCfg = existingVisit ? { tax_rate: existingVisit.tax_rate || 10, rounding_method: existingVisit.rounding_method || 'floor' } : getTaxConfigForDate(visitDate);
+      const taxCfg = existingVisit ? { tax_rate: existingVisit.tax_rate ?? 10, rounding_method: existingVisit.rounding_method || 'floor' } : getTaxConfigForDate(visitDate);
 
       const rawTech = saleFormMenus.reduce((s, m) => s + (m.unit_price * (m.quantity || 1)), 0);
       const rawProd = saleFormProducts.reduce((s, p) => s + (p.unit_price * (p.quantity || 1)), 0);
@@ -3461,6 +3867,7 @@
       document.getElementById('sf-prev-tax-exc').textContent = yen(tb.taxExclusive);
       document.getElementById('sf-prev-tax-amt').textContent = yen(tb.taxAmount);
       document.getElementById('sf-prev-tax-inc').textContent = yen(tb.taxInclusive);
+      byId('sticky-total').textContent = yen(tb.taxInclusive);
 
       const plannedRaw = document.getElementById('sf-planned-amount').value;
       const diffRow = document.getElementById('sf-planned-diff-row');
@@ -3474,27 +3881,102 @@
       return { rawTech, rawProd, discAmt, adj, techTotal: techTotalInc, prodTotal: prodTotalInc, total: tb.taxInclusive, taxExclusive: tb.taxExclusive, taxAmount: tb.taxAmount, taxInclusive: tb.taxInclusive, taxRate: taxCfg.tax_rate, roundingMethod: taxCfg.rounding_method };
     }
 
-    function saveSaleDraft() {
-      if (document.getElementById('sf-id').value || document.getElementById('sf-reservation-id').value) return;
+    let activeDraft = '', openingSale = false, draftFailed = false, invalidDraft = false;
+    // 最新の下書きは旧版と同じ階層に置き、同時に編集中の会計だけを追加で保存する。
+    function readDrafts() {
+      invalidDraft = false;
+      const raw = savedRaw.get(DRAFT_KEY);
+      if (raw == null) return [];
       try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify({
-          visit_date: document.getElementById('sf-date').value, customer_id: document.getElementById('sf-customer').value,
-          booking_type: saleFormBookingType, tax_input_mode: saleFormTaxInputMode, menus: saleFormMenus, products: saleFormProducts,
-          discount_type: document.getElementById('sf-discount-type').value, discount_val: document.getElementById('sf-discount-val').value,
-          adjustment: document.getElementById('sf-adjustment').value, payment: document.getElementById('sf-payment').value,
-          treatment_memo: document.getElementById('sf-treatment-memo').value, next_memo: document.getElementById('sf-next-memo').value
-        }));
-      } catch (e) {}
+        const { other_drafts = [], ...first } = JSON.parse(raw);
+        first.draft_id ||= 'legacy';
+        const drafts = [first, ...other_drafts];
+        for (const d of drafts) {
+          if (!validId(d.draft_id) || typeof d.visit_date !== 'string' ||
+              ![...d.menus, ...d.products].every(i => Number.isFinite(i.unit_price) && Number.isFinite(i.quantity ?? 1))) throw Error();
+        }
+        return drafts;
+      } catch (error) {
+        invalidDraft = true;
+        return [];
+      }
     }
 
-    function clearSaleDraftAndReset() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} openSaleFormModal(null); showToast('入力内容をクリアしました'); }
+    function writeDrafts(drafts) {
+      if (invalidDraft) return false;
+      const [latest, ...others] = drafts;
+      return commitStorage([[DRAFT_KEY, latest ? JSON.stringify({ ...latest, other_drafts:others }) : null]]);
+    }
+
+    function updateDraftStatus() {
+      const editing = byId('sf-id').value;
+      const failed = !editing && (draftFailed || invalidDraft);
+      byId('draft-status').classList.toggle('text-rose-700', !!failed);
+      byId('draft-status').textContent = editing ? '編集中・確定で保存' : failed ? '下書き未保存' :
+        readDrafts().some(d => d.draft_id === activeDraft) ? '下書き保存済み' : '下書き自動保存';
+    }
+
+    function saveSaleDraft() {
+      if (openingSale || byId('sf-id').value || byId('modal-sale').classList.contains('hidden')) return;
+      const drafts = readDrafts();
+      const current = drafts.find(d => d.draft_id === activeDraft);
+      const cid = byId('sf-customer').value;
+      // 別のお客様へ切り替えた場合、先に入力した会計を残す。
+      if (current?.customer_id && current.customer_id !== cid && !current.reservation_id) {
+        if (current.menus.length || current.products.length || current.treatment_memo || current.next_memo) {
+          activeDraft = uuid();
+          byId('sf-treatment-memo').value = '';
+          byId('sf-next-memo').value = '';
+          showToast('前のお客様の下書きを残し、施術・次回メモを空にしました');
+        }
+      }
+      const next = {
+        draft_id: activeDraft, reservation_id: byId('sf-reservation-id').value,
+        visit_date: byId('sf-date').value, customer_id: cid, booking_type: saleFormBookingType,
+        tax_input_mode: saleFormTaxInputMode, menus: saleFormMenus, products: saleFormProducts,
+        discount_type: byId('sf-discount-type').value, discount_val: byId('sf-discount-val').value,
+        adjustment: byId('sf-adjustment').value, payment: byId('sf-payment').value,
+        treatment_memo: byId('sf-treatment-memo').value, next_memo: byId('sf-next-memo').value
+      };
+      const updated = [next, ...drafts.filter(d => d.draft_id !== activeDraft)];
+      draftFailed = !writeDrafts(updated);
+      if (!draftFailed && (!current || current.customer_id !== cid || current.visit_date !== next.visit_date)) {
+        refreshDraftList(updated,activeDraft);
+      }
+      updateDraftStatus();
+    }
+
+    function removeActiveDraft() {
+      const all = readDrafts();
+      const keep = all.filter(d => d.draft_id !== activeDraft);
+      return all.length === keep.length || writeDrafts(keep);
+    }
+
+    function switchDraft(key) {
+      byId('draft-list').value = readDrafts().some(d => d.draft_id === activeDraft) ? activeDraft : '';
+      if (!key || key === activeDraft) return;
+      if (draftFailed) { showToast('下書き未保存のため、入力を確認してください'); return; }
+      openSaleFormModal(null,null,null,'',key);
+    }
+
+    function clearSaleDraftAndReset() {
+      const visit = byId('sf-id').value;
+      const res = state.reservations.find(r => r.id === byId('sf-reservation-id').value);
+      openConfirmModal('入力のリセット', 'この会計の変更を破棄して、入力開始時の状態に戻しますか？', () => {
+        if (!visit && !removeActiveDraft()) return;
+        openSaleFormModal(visit || null, null, visit ? null : res, '', 'new');
+      });
+    }
 
     function confirmAndSaveSaleForm() {
       const visitDate = document.getElementById('sf-date').value, custId = document.getElementById('sf-customer').value;
       if (!visitDate || !custId) { showToast('顧客を選択してください'); return; }
       if (saleFormMenus.length === 0 && saleFormProducts.length === 0) { showToast('メニューまたは店販商品を1つ以上選択してください'); return; }
+      if (!validDay(visitDate.slice(0,10)) || !validTime(visitDate.slice(11,16))) { showToast('施術日時を確認してください'); return; }
+      const linked = state.reservations.find(r => r.id === byId('sf-reservation-id').value);
+      const note = linked && linked.customer_id !== custId ? '連動する予約のお客様も変更されます。' : '';
       const calc = recalcSaleTotals();
-      openConfirmModal('会計の確定', `以下の内容で売上を確定しますか？\n\n税別金額: ${yen(calc.taxExclusive)}\n消費税(${calc.taxRate}%): ${yen(calc.taxAmount)}\n税込合計: ${yen(calc.taxInclusive)}`, saveSaleForm);
+      openConfirmModal('会計の確定', `${byId('sf-customer').selectedOptions[0].textContent}　${visitDate.replace('T',' ')}\n以下の内容で売上を確定しますか？${note}\n\n税別金額: ${yen(calc.taxExclusive)}\n消費税(${calc.taxRate}%): ${yen(calc.taxAmount)}\n税込合計: ${yen(calc.taxInclusive)}`, saveSaleForm);
     }
 
     function saveSaleForm() {
@@ -3513,6 +3995,7 @@
 
       const cust = state.customers.find(c => c.id === custId);
       const calc = recalcSaleTotals();
+      const previousCustomerId = visitId && state.visits.find(v => v.id === visitId)?.customer_id;
       const targetVisitId = visitId || uuid();
       const nowIso = formatDateTimeLocal(getJSTNow());
 
@@ -3533,7 +4016,14 @@
       const prodRatio = (saleFormTaxInputMode === 'exclusive' && calc.rawProd > 0) ? (calc.prodTotal / calc.rawProd) : 1;
       const newProds = saleFormProducts.map(p => ({ id: uuid(), visit_id: targetVisitId, product_id: p.product_id, product_name_snapshot: p.name, quantity: p.quantity || 1, unit_price: p.unit_price, subtotal: Math.round(p.unit_price * (p.quantity || 1) * prodRatio) }));
 
+      const original = state.visits.find(v => v.id === visitId);
+      const oldLines = state.visit_items.filter(it => it.visit_id === visitId);
+      const signature = lines => JSON.stringify(lines.map(it => [it.menu_id,it.quantity || 1]));
+      const keepTime = original && signature(oldLines) === signature(newItems);
+      const serviceMinutes = (keepTime && original.service_minutes) ||
+        state.reservations.find(r => r.id === resId)?.duration_minutes || menuMinutes(newItems);
       const visitRecord = {
+        service_minutes: serviceMinutes,
         id: targetVisitId, reservation_id: resId, planned_amount_snapshot: plannedRaw !== '' ? Number(plannedRaw) : null,
         customer_id: custId, customer_name_snapshot: cust ? cust.name : '', visit_date: visitDate,
         customer_type: determineCustomerTypeForDate(custId, visitDate, visitId || null), booking_type: saleFormBookingType,
@@ -3551,19 +4041,22 @@
         state.visit_products = state.visit_products.filter(pr => pr.visit_id !== visitId);
       } else {
         visitRecord.created_at = nowIso; state.visits.push(visitRecord);
-        try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
       }
 
       if (resId) {
         const r = state.reservations.find(x => x.id === resId);
-        if (r) { r.linked_visit_id = targetVisitId; r.reservation_status = '施術完了'; r.updated_at = nowIso; }
+        if (r) { r.customer_id = custId; r.customer_name_snapshot = cust.name; r.linked_visit_id = targetVisitId; r.reservation_status = '施術完了'; r.updated_at = nowIso; }
       }
 
       state.visit_items.push(...newItems); state.visit_products.push(...newProds);
       recomputeCustomerTypesFor(custId);
+      if (previousCustomerId && previousCustomerId !== custId) recomputeCustomerTypesFor(previousCustomerId);
 
-      saveState(); playRetroSound('save'); closeModal('modal-sale');
-      showToast(`${yen(calc.taxInclusive)} のゴールドを獲得しました！`, true);
+      if (!saveState()) return;
+      const draftCleared = visitId || removeActiveDraft();
+      playRetroSound('save'); closeModal('modal-sale');
+      if (draftCleared) showToast(`${yen(calc.taxInclusive)} のゴールドを獲得しました！`, true);
+      else showToast('会計は保存済みです。下書きの削除に失敗しました。二重登録にご注意ください');
       if (currentTab === 'home') renderHome();
       if (currentTab === 'reservations') renderReservations();
       if (currentTab === 'sales') renderSalesList();
@@ -3590,7 +4083,7 @@
         </div>
         <div class="bg-[#111827] text-white rounded p-3 space-y-1 text-xs tabular-nums">
           <div class="flex justify-between"><span>税別金額</span><strong>${yen(v.tax_exclusive_amount)}</strong></div>
-          <div class="flex justify-between"><span>消費税額（適用税率 ${v.tax_rate || 10}% / ${ROUNDING_LABELS[v.rounding_method] || '切り捨て'}）</span><strong class="text-emerald-400">${yen(v.tax_amount)}</strong></div>
+          <div class="flex justify-between"><span>消費税額（適用税率 ${v.tax_rate ?? 10}% / ${ROUNDING_LABELS[v.rounding_method] || '切り捨て'}）</span><strong class="text-emerald-400">${yen(v.tax_amount)}</strong></div>
           <div class="flex justify-between text-base font-bold text-amber-400 border-t border-slate-700 pt-1"><span>税込金額</span><span>${yen(v.tax_inclusive_amount ?? v.total_amount)}</span></div>
         </div>
         <div class="bg-white border border-[#d6c7b2] rounded p-3 space-y-1.5 text-xs">
@@ -3608,7 +4101,7 @@
           </div>
         </div>
       `;
-      openModal('modal-sale-detail'); lucide.createIcons();
+      openModal('modal-sale-detail'); window.lucide?.createIcons();
     }
 
     function confirmDeleteSale(visitId) {
@@ -3620,7 +4113,7 @@
         state.visit_items = state.visit_items.filter(it => it.visit_id !== visitId);
         state.visit_products = state.visit_products.filter(pr => pr.visit_id !== visitId);
         recomputeCustomerTypesFor(cid);
-        saveState(); closeModal('modal-sale-detail'); showToast('売上記録を削除しました');
+        if (!saveState()) return; closeModal('modal-sale-detail'); showToast('売上記録を削除しました');
         if (currentTab === 'sales') renderSalesList();
         if (currentTab === 'home') renderHome();
         if (currentTab === 'customers') renderCustomers();
@@ -3643,6 +4136,57 @@
       renderAnalytics();
     }
 
+    function menuMinutes(items) {
+      let total = 0;
+      for (const item of items) {
+        const menu = state.menus.find(m => m.id === item.menu_id);
+        if (!menu?.duration_minutes) return 0;
+        total += menu.duration_minutes * (item.quantity || 1);
+      }
+      return total;
+    }
+
+    function businessMetrics(stats) {
+      const first = new Map(), repeat = new Set();
+      for (const v of getActiveVisits()) {
+        const date = v.visit_date.slice(0,10);
+        if (!first.has(v.customer_id) || date < first.get(v.customer_id)) first.set(v.customer_id,date);
+      }
+      const times = new Map(state.reservations.map(r => [r.id,r.duration_minutes]));
+      const items = new Map();
+      for (const it of state.visit_items) {
+        if (!items.has(it.visit_id)) items.set(it.visit_id,[]);
+        items.get(it.visit_id).push(it);
+      }
+      let minutes = 0, services = 0;
+      for (const v of stats.visits) {
+        if (v.visit_date.slice(0,10) > first.get(v.customer_id)) repeat.add(v.customer_id);
+        const lines = items.get(v.id) || [];
+        if (!lines.length && !v.technical_total) continue;
+        const duration = v.service_minutes ?? (times.get(v.reservation_id) || menuMinutes(lines));
+        if (!(duration > 0)) continue;
+        minutes += duration;
+        services += v.tax_inclusive_amount ? Math.round(v.technical_total * getVisitDisplayAmount(v)/v.tax_inclusive_amount) : 0;
+      }
+      const percent = (n,d) => d ? (n*100/d).toFixed(1) + '%' : '—';
+      return [
+        ['会計単価',stats.visitCount ? yen(stats.totalSales/stats.visitCount) : '—',stats.visitCount + '件'],
+        ['時間単価（推定）',minutes ? yen(services*60/minutes) : '—','延べ ' + minutes + '分'],
+        ['店販比率',percent(stats.prodSales,stats.totalSales),'店販 ' + yen(stats.prodSales)],
+        ['再来率',percent(repeat.size,stats.uniqueCustomers),repeat.size + '名 / ' + stats.uniqueCustomers + '名']
+      ];
+    }
+
+    function renderBusinessStats(curr,prev) {
+      const old = businessMetrics(prev);
+      byId('business-stats').innerHTML = businessMetrics(curr).map(([name,value,detail],i) => `
+        <div class="rounded bg-white border border-[#d6c7b2] p-2.5 space-y-1 tabular-nums">
+          <div class="text-stone-600">${name}</div>
+          <div class="font-bold text-lg text-emerald-800">${value}</div>
+          <p>${detail}</p><p class="text-stone-500">前期 ${old[i][1]}</p>
+        </div>`).join('');
+    }
+
     function renderAnalytics() {
       document.querySelectorAll('.period-btn').forEach(btn => {
         const active = btn.dataset.period === analyticsPeriod;
@@ -3652,6 +4196,7 @@
       document.getElementById('analytics-period-label').textContent = `集計期間: ${bounds.label} (${bounds.start} 〜 ${bounds.end})`;
 
       const curr = calcAnalytics(bounds.start, bounds.end), prev = calcAnalytics(bounds.prevStart, bounds.prevEnd);
+      renderBusinessStats(curr,prev);
       const diff = curr.totalSales - prev.totalSales;
       const diffPct = prev.totalSales > 0 ? ((diff / prev.totalSales) * 100).toFixed(1) : (curr.totalSales > 0 ? '100.0' : '0.0');
       const sign = diff >= 0 ? '+' : '';
@@ -3717,6 +4262,7 @@
 
     // ==================== 6. SETTINGS & WORLD CONFIG ====================
     function renderSettings() {
+      renderBackupStatus();
       syncWorldConfigForm(worldConfig);
       const rpg = calcRPGStatus();
       document.getElementById('settings-quests-list').innerHTML = rpg.quests.map(q => {
@@ -3749,41 +4295,41 @@
       const maxSlotsEl = document.getElementById('set-max-slots');
       if (maxSlotsEl) maxSlotsEl.value = String(getMaxConcurrentSlots());
 
-      document.getElementById('settings-menu-list').innerHTML = state.menus.sort((a, b) => a.display_order - b.display_order).map(m => `<div class="flex items-center justify-between bg-white border border-[#d6c7b2] rounded p-2 text-xs"><div><button onclick="toggleMenuFavorite('${m.id}')" class="mr-1 text-amber-500 font-bold">${m.is_favorite ? '★' : '☆'}</button><span class="font-bold text-sm ${m.is_active ? '' : 'line-through text-stone-400'}">${escapeHtml(m.name)}</span><span class="ml-1 text-stone-500">(${escapeHtml(m.category)} / ${m.duration_minutes || 60}分)</span><div class="text-stone-600 tabular-nums ml-5">${yen(m.default_price)}</div></div><div class="flex gap-1.5"><button onclick="openMenuModal('${m.id}')" class="px-2 py-1 rounded bg-stone-200 font-bold">編集</button><button onclick="toggleMenuActive('${m.id}')" class="px-2 py-1 rounded ${m.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-500'} font-bold">${m.is_active ? '有効' : '無効'}</button></div></div>`).join('');
+      document.getElementById('settings-menu-list').innerHTML = [...state.menus].sort((a, b) => a.display_order - b.display_order).map(m => `<div class="flex items-center justify-between bg-white border border-[#d6c7b2] rounded p-2 text-xs"><div><button onclick="toggleMenuFavorite('${m.id}')" class="mr-1 text-amber-500 font-bold">${m.is_favorite ? '★' : '☆'}</button><span class="font-bold text-sm ${m.is_active ? '' : 'line-through text-stone-400'}">${escapeHtml(m.name)}</span><span class="ml-1 text-stone-500">(${escapeHtml(m.category)} / ${m.duration_minutes || 60}分)</span><div class="text-stone-600 tabular-nums ml-5">${yen(m.default_price)}</div></div><div class="flex gap-1.5"><button onclick="openMenuModal('${m.id}')" class="px-2 py-1 rounded bg-stone-200 font-bold">編集</button><button onclick="toggleMenuActive('${m.id}')" class="px-2 py-1 rounded ${m.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-500'} font-bold">${m.is_active ? '有効' : '無効'}</button></div></div>`).join('');
 
       document.getElementById('settings-product-list').innerHTML = state.products.map(p => `<div class="flex items-center justify-between bg-white border border-[#d6c7b2] rounded p-2 text-xs"><div><span class="font-bold text-sm ${p.is_active ? '' : 'line-through text-stone-400'}">${escapeHtml(p.name)}</span><div class="text-stone-600 tabular-nums">${yen(p.default_price)}</div></div><div class="flex gap-1.5"><button onclick="openProductModal('${p.id}')" class="px-2 py-1 rounded bg-stone-200 font-bold">編集</button><button onclick="toggleProductActive('${p.id}')" class="px-2 py-1 rounded ${p.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-500'} font-bold">${p.is_active ? '有効' : '無効'}</button></div></div>`).join('');
     }
 
-    function saveTaxDisplayPrefs() { state.settings.default_tax_input_mode = document.getElementById('set-tax-input-mode').value; saveState(); showToast('入力方式を保存しました'); }
+    function saveTaxDisplayPrefs() { state.settings.default_tax_input_mode = document.getElementById('set-tax-input-mode').value; if (!saveState()) return; showToast('入力方式を保存しました'); }
 
     function openTaxRateModal() {
       const today = formatDateYMD(getJSTNow());
-      document.getElementById('modal-master-body').innerHTML = `<h3 class="font-pixel text-lg text-[#2a2018]">消費税率の追加・変更予約</h3><div class="space-y-2.5 text-sm"><div><label class="block text-xs font-bold mb-1">税率（%）</label><input id="tx-rate" type="number" step="0.1" min="0" value="10" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded tabular-nums" /></div><div><label class="block text-xs font-bold mb-1">適用開始日</label><input id="tx-start" type="date" value="${today}" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded" /></div><div><label class="block text-xs font-bold mb-1">端数処理</label><select id="tx-round" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded"><option value="floor">切り捨て</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select></div></div><div class="flex justify-end gap-2 pt-2"><button onclick="closeModal('modal-master')" class="px-4 py-2 rounded bg-stone-300 text-xs font-bold">キャンセル</button><button onclick="saveTaxRateModal()" class="rpg-btn-gold px-4 py-2 rounded text-xs">保存する</button></div>`;
+      document.getElementById('modal-master-body').innerHTML = `<h3 class="font-pixel text-lg text-[#2a2018]">消費税率の追加・変更予約</h3><div class="space-y-2.5 text-sm"><div><label class="block text-xs font-bold mb-1">税率（%）</label><input id="tx-rate" type="number" inputmode="decimal" step="0.1" min="0" value="10" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded tabular-nums" /></div><div><label class="block text-xs font-bold mb-1">適用開始日</label><input id="tx-start" type="date" value="${today}" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded" /></div><div><label class="block text-xs font-bold mb-1">端数処理</label><select id="tx-round" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded"><option value="floor">切り捨て</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select></div></div><div class="flex justify-end gap-2 pt-2"><button onclick="requestClose('modal-master')" class="px-4 py-2 rounded bg-stone-300 text-xs font-bold">キャンセル</button><button onclick="saveTaxRateModal()" class="rpg-btn-gold px-4 py-2 rounded text-xs">保存する</button></div>`;
       openModal('modal-master');
     }
 
     function saveTaxRateModal() {
       const rate = Math.max(0, Number(document.getElementById('tx-rate').value) || 0), start = document.getElementById('tx-start').value, rounding = document.getElementById('tx-round').value;
-      if (!start) return;
+      if (!validDay(start)) { showToast('開始日を確認してください'); return; }
       state.tax_rates.push({ id: uuid(), tax_rate: rate, effective_start_date: start, effective_end_date: null, rounding_method: rounding, created_at: formatDateTimeLocal(getJSTNow()) });
-      saveState(); closeModal('modal-master'); renderSettings(); showToast(`税率 ${rate}%（${start}〜）を登録しました`);
+      if (!saveState()) return; closeModal('modal-master'); renderSettings(); showToast(`税率 ${rate}%（${start}〜）を登録しました`);
     }
 
-    function deleteTaxRate(id) { state.tax_rates = state.tax_rates.filter(t => t.id !== id); saveState(); renderSettings(); showToast('税率設定を削除しました'); }
+    function deleteTaxRate(id) { state.tax_rates = state.tax_rates.filter(t => t.id !== id); if (!saveState()) return; renderSettings(); showToast('税率設定を削除しました'); }
 
     function saveGeneralSettings() {
       state.settings.salon_name = document.getElementById('set-salon-name').value.trim() || 'HAIR QUEST';
       state.settings.monthly_goal = Math.max(10000, Number(document.getElementById('set-monthly-goal').value) || 600000);
       state.settings.business_hours = { open: document.getElementById('set-open-time').value || '09:00', close: document.getElementById('set-close-time').value || '20:00', slot_minutes: 30, max_concurrent_slots: Number(document.getElementById('set-max-slots').value) || 2 };
-      saveState(); playRetroSound('save'); showToast('基本設定を保存しました', true); renderHome();
+      if (!saveState()) return; playRetroSound('save'); showToast('基本設定を保存しました', true); renderHome();
     }
 
     function openGoalModal() { document.getElementById('goal-modal-input').value = state.settings.monthly_goal || 600000; openModal('modal-goal'); }
-    function saveGoalFromModal() { state.settings.monthly_goal = Math.max(10000, Number(document.getElementById('goal-modal-input').value) || 600000); saveState(); closeModal('modal-goal'); playRetroSound('save'); showToast('月間売上目標を更新しました', true); renderHome(); }
+    function saveGoalFromModal() { state.settings.monthly_goal = Math.max(10000, Number(document.getElementById('goal-modal-input').value) || 600000); if (!saveState()) return; closeModal('modal-goal'); playRetroSound('save'); showToast('月間売上目標を更新しました', true); renderHome(); }
 
     function openMenuModal(menuId = null) {
       const m = menuId ? state.menus.find(x => x.id === menuId) : null;
-      document.getElementById('modal-master-body').innerHTML = `<h3 class="font-pixel text-lg text-[#2a2018]">${m ? 'メニュー編集' : '新規メニュー追加'}</h3><div class="space-y-2.5 text-sm"><div><label class="block text-xs font-bold mb-1">メニュー名</label><input id="mm-name" type="text" value="${m ? escapeHtml(m.name) : ''}" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded" /></div><div class="grid grid-cols-2 gap-2"><div><label class="block text-xs font-bold mb-1">カテゴリー</label><select id="mm-cat" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded">${MENU_CATEGORIES.map(c => `<option value="${c}" ${m && m.category === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div><div><label class="block text-xs font-bold mb-1">標準施術時間（分）</label><input id="mm-dur" type="number" step="15" min="15" value="${m ? (m.duration_minutes || 60) : 60}" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded tabular-nums" /></div></div><div><label class="block text-xs font-bold mb-1">標準価格（円）</label><input id="mm-price" type="number" step="100" value="${m ? m.default_price : 5000}" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded tabular-nums" /></div></div><div class="flex justify-end gap-2 pt-2"><button onclick="closeModal('modal-master')" class="px-4 py-2 rounded bg-stone-300 text-xs font-bold">キャンセル</button><button onclick="saveMenuMaster('${menuId || ''}')" class="rpg-btn-gold px-4 py-2 rounded text-xs">保存</button></div>`;
+      document.getElementById('modal-master-body').innerHTML = `<h3 class="font-pixel text-lg text-[#2a2018]">${m ? 'メニュー編集' : '新規メニュー追加'}</h3><div class="space-y-2.5 text-sm"><div><label class="block text-xs font-bold mb-1">メニュー名</label><input id="mm-name" type="text" value="${m ? escapeHtml(m.name) : ''}" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded" /></div><div class="grid grid-cols-2 gap-2"><div><label class="block text-xs font-bold mb-1">カテゴリー</label><select id="mm-cat" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded">${MENU_CATEGORIES.map(c => `<option value="${c}" ${m && m.category === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div><div><label class="block text-xs font-bold mb-1">標準施術時間（分）</label><input id="mm-dur" type="number" inputmode="numeric" step="15" min="15" value="${m ? (m.duration_minutes || 60) : 60}" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded tabular-nums" /></div></div><div><label class="block text-xs font-bold mb-1">標準価格（円）</label><input id="mm-price" type="number" inputmode="numeric" step="100" value="${m ? m.default_price : 5000}" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded tabular-nums" /></div></div><div class="flex justify-end gap-2 pt-2"><button onclick="requestClose('modal-master')" class="px-4 py-2 rounded bg-stone-300 text-xs font-bold">キャンセル</button><button onclick="saveMenuMaster('${menuId || ''}')" class="rpg-btn-gold px-4 py-2 rounded text-xs">保存</button></div>`;
       openModal('modal-master');
     }
 
@@ -3793,15 +4339,15 @@
       if (!name) return;
       if (menuId) { const m = state.menus.find(x => x.id === menuId); if (m) Object.assign(m, { name, category, duration_minutes, default_price }); }
       else state.menus.push({ id: uuid(), name, category, duration_minutes, default_price, is_active: true, is_favorite: false, display_order: state.menus.length + 1 });
-      saveState(); closeModal('modal-master'); renderSettings(); showToast('メニューを保存しました');
+      if (!saveState()) return; closeModal('modal-master'); renderSettings(); showToast('メニューを保存しました');
     }
 
-    function toggleMenuActive(id) { const m = state.menus.find(x => x.id === id); if (m) { m.is_active = !m.is_active; saveState(); renderSettings(); } }
-    function toggleMenuFavorite(id) { const m = state.menus.find(x => x.id === id); if (m) { m.is_favorite = !m.is_favorite; saveState(); renderSettings(); } }
+    function toggleMenuActive(id) { const m = state.menus.find(x => x.id === id); if (m) { m.is_active = !m.is_active; if (!saveState()) return; renderSettings(); } }
+    function toggleMenuFavorite(id) { const m = state.menus.find(x => x.id === id); if (m) { m.is_favorite = !m.is_favorite; if (!saveState()) return; renderSettings(); } }
 
     function openProductModal(prodId = null) {
       const p = prodId ? state.products.find(x => x.id === prodId) : null;
-      document.getElementById('modal-master-body').innerHTML = `<h3 class="font-pixel text-lg text-[#2a2018]">${p ? '店販商品編集' : '新規店販商品追加'}</h3><div class="space-y-2.5 text-sm"><div><label class="block text-xs font-bold mb-1">商品名</label><input id="pm-name" type="text" value="${p ? escapeHtml(p.name) : ''}" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded" /></div><div><label class="block text-xs font-bold mb-1">販売価格（円）</label><input id="pm-price" type="number" step="100" value="${p ? p.default_price : 3000}" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded tabular-nums" /></div></div><div class="flex justify-end gap-2 pt-2"><button onclick="closeModal('modal-master')" class="px-4 py-2 rounded bg-stone-300 text-xs font-bold">キャンセル</button><button onclick="saveProductMaster('${prodId || ''}')" class="rpg-btn-gold px-4 py-2 rounded text-xs">保存</button></div>`;
+      document.getElementById('modal-master-body').innerHTML = `<h3 class="font-pixel text-lg text-[#2a2018]">${p ? '店販商品編集' : '新規店販商品追加'}</h3><div class="space-y-2.5 text-sm"><div><label class="block text-xs font-bold mb-1">商品名</label><input id="pm-name" type="text" value="${p ? escapeHtml(p.name) : ''}" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded" /></div><div><label class="block text-xs font-bold mb-1">販売価格（円）</label><input id="pm-price" type="number" inputmode="numeric" step="100" value="${p ? p.default_price : 3000}" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded tabular-nums" /></div></div><div class="flex justify-end gap-2 pt-2"><button onclick="requestClose('modal-master')" class="px-4 py-2 rounded bg-stone-300 text-xs font-bold">キャンセル</button><button onclick="saveProductMaster('${prodId || ''}')" class="rpg-btn-gold px-4 py-2 rounded text-xs">保存</button></div>`;
       openModal('modal-master');
     }
 
@@ -3810,15 +4356,15 @@
       if (!name) return;
       if (prodId) { const p = state.products.find(x => x.id === prodId); if (p) Object.assign(p, { name, default_price }); }
       else state.products.push({ id: uuid(), name, default_price, is_active: true });
-      saveState(); closeModal('modal-master'); renderSettings(); showToast('店販商品を保存しました');
+      if (!saveState()) return; closeModal('modal-master'); renderSettings(); showToast('店販商品を保存しました');
     }
 
-    function toggleProductActive(id) { const p = state.products.find(x => x.id === id); if (p) { p.is_active = !p.is_active; saveState(); renderSettings(); } }
+    function toggleProductActive(id) { const p = state.products.find(x => x.id === id); if (p) { p.is_active = !p.is_active; if (!saveState()) return; renderSettings(); } }
 
     // ==================== EXPORT / BACKUP ====================
     function downloadBlob(content, filename, mime) {
       const blob = new Blob([content], { type: mime }), url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(url), 60000);
     }
 
     function csvCell(v) { return `"${String(v ?? '').replace(/"/g, '""')}"`; }
@@ -3832,66 +4378,108 @@
 
     function exportSalesCSV() {
       const header = ['売上ID', '予約ID', '来店日時', '顧客名', '顧客区分', '担当区分', 'メニュー', '税別金額', '税率(%)', '消費税額', '税込金額', '支払方法', '施術メモ'];
-      const rows = getActiveVisits().map(v => { const cust = state.customers.find(c => c.id === v.customer_id); const cname = cust ? cust.name : (v.customer_name_snapshot || ''); const items = state.visit_items.filter(it => it.visit_id === v.id).map(it => it.menu_name_snapshot).join(' / '); return [v.id, v.reservation_id || '', v.visit_date, cname, v.customer_type, v.booking_type, items, v.tax_exclusive_amount, v.tax_rate || 10, v.tax_amount, v.tax_inclusive_amount ?? v.total_amount, v.payment_method, v.treatment_memo].map(csvCell).join(','); });
+      const rows = getActiveVisits().map(v => { const cust = state.customers.find(c => c.id === v.customer_id); const cname = cust ? cust.name : (v.customer_name_snapshot || ''); const items = state.visit_items.filter(it => it.visit_id === v.id).map(it => it.menu_name_snapshot).join(' / '); return [v.id, v.reservation_id || '', v.visit_date, cname, v.customer_type, v.booking_type, items, v.tax_exclusive_amount, v.tax_rate ?? 10, v.tax_amount, v.tax_inclusive_amount ?? v.total_amount, v.payment_method, v.treatment_memo].map(csvCell).join(','); });
       downloadBlob('\uFEFF' + [header.join(','), ...rows].join('\n'), `hair_quest_sales_${formatDateYMD(getJSTNow())}.csv`, 'text/csv;charset=utf-8;');
       showToast('売上CSVを出力しました');
     }
 
-    function exportBackupJSON() {
-      const payload = { ...state, world_config: worldConfig };
-      downloadBlob(JSON.stringify(payload, null, 2), `hair_quest_backup_${formatDateYMD(getJSTNow())}.json`, 'application/json');
-      showToast('全データ（予約・売上・税率・世界観設定含む）をJSON保存しました');
+    function renderBackupStatus() {
+      const last = state.settings.last_backup_at;
+      const days = validDay(last.slice(0,10)) ? dayNumber(formatDateYMD(getJSTNow())) - dayNumber(last) : null;
+      const kb = Math.ceil([...savedRaw.values()].reduce((sum,x) => sum + (x || '').length * 2, 0) / 1024);
+      const summary = `<div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-1.5">
+          <h3 class="font-pixel text-base text-amber-300">冒険の書の保管</h3>
+          <div>前回のJSON出力　${days === null ? '記録なし' : escapeHtml(last.replace('T',' '))}</div>
+          <div class="text-slate-300">顧客 ${state.customers.length}名 ・ 売上 ${getActiveVisits().length}件 ・ 保存量の目安 ${kb.toLocaleString()} KB</div>
+          ${days === null || days >= 7 ? '<p class="text-amber-300">週に一度、バックアップを端末に保存しましょう。</p>' : ''}
+        </div>
+        <button class="rpg-btn-gold rounded px-3 py-2" onclick="exportBackupJSON()">冒険の書を保存する</button>
+      </div>`;
+      byId('backup-home').innerHTML = byId('backup-settings').innerHTML = summary;
     }
 
-    function importBackupJSON(e) {
-      const file = e.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (parsed && parsed.customers && parsed.visits && parsed.menus) {
-            const migrated = migrateState(parsed);
-            openConfirmModal('バックアップからの復元', `以下のデータを復元して現在のデータを上書きしますか？\n\n顧客: ${migrated.customers.length}件\n予約: ${migrated.reservations.length}件\n売上: ${migrated.visits.length}件\n税率履歴: ${migrated.tax_rates.length}件`, () => {
-              state = migrated;
-              if (parsed.world_config) {
-                worldConfig = { ...DEFAULT_WORLD_CONFIG, ...parsed.world_config };
-                try { localStorage.setItem(WORLD_CONFIG_KEY, JSON.stringify(worldConfig)); } catch (e) {}
-                applyWorldConfig(worldConfig);
-              }
-              saveState(); renderSettings(); renderHome();
-              showToast('バックアップから復元しました！', true);
-            });
-          } else showToast('無効なバックアップファイルです');
-        } catch (err) { showToast('データを読み込めませんでした'); }
-      };
-      reader.readAsText(file); e.target.value = '';
+    function exportBackupJSON() {
+      const stamp = formatDateTimeLocal(getJSTNow());
+      const settings = { ...state.settings, last_backup_at: stamp };
+      try {
+        downloadBlob(JSON.stringify({ ...state, settings, world_config: worldConfig }, null, 2),
+          'hair_quest_backup_' + stamp.replace(':','-') + '.json', 'application/json');
+      } catch (error) { showToast('JSONを出力できませんでした'); return; }
+      state.settings = settings;
+      if (!saveState()) { showToast('JSONの出力を開始しましたが、日時を記録できません。保存先をご確認ください'); return; }
+      renderBackupStatus();
+      showToast('JSONの出力を開始しました。ファイルの保存をご確認ください');
+    }
+
+    function replaceRecords(next, config, message) {
+      const raw = JSON.stringify(next);
+      const changes = [[DRAFT_KEY,null]];
+      if (config) changes.push([WORLD_CONFIG_KEY,JSON.stringify(config)]);
+      changes.push([STORAGE_KEY,raw]);
+      if (!commitStorage(changes)) return;
+      if (!byId('recovery').classList.contains('hidden')) { location.reload(); return; }
+      state = next;
+      savedSnapshot = raw;
+      selectedCustomerId = null;
+      if (config) worldConfig = config;
+      applyWorldConfig(worldConfig);
+      renderSettings(); renderHome();
+      showToast(message,true);
+    }
+
+    async function importBackupJSON(e) {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const config = parsed.world_config == null ? null : checkedWorld(parsed.world_config);
+        const next = checkedState(parsed);
+        const visitIds = new Set(next.visits.map(v => v.id));
+        const missing = [...next.visit_items,...next.visit_products].filter(row => !visitIds.has(row.visit_id)).length;
+        const warning = missing ? '\n注意：対応する売上がない旧明細が' + missing + '件あります。集計からは除外されます。' : '';
+        openConfirmModal('バックアップからの復元',
+          `顧客 ${next.customers.length}名　予約 ${next.reservations.length}件　売上 ${next.visits.length}件\n施術明細 ${next.visit_items.length}件　店販明細 ${next.visit_products.length}件\nメニュー ${next.menus.length}件　商品 ${next.products.length}件　税率 ${next.tax_rates.length}件${warning}\n\n現在の記録${config ? 'と世界観設定' : ''}を上書きし、下書きを消去します。復元しますか？`,
+          () => replaceRecords(next,config,'バックアップから復元しました！'));
+      } catch (error) { showToast('JSONの形式や明細に問題があります。元のデータは変更していません'); }
     }
 
     function confirmClearToEmpty() {
-      openConfirmModal(
-        'サンプルを消して空で開始',
-        '顧客・予約・売上履歴をすべて消去して 0件 の状態にしますか？（メニュー・税率・世界観設定はそのまま残ります）',
-        () => {
-          state.customers = [];
-          state.reservations = [];
-          state.visits = [];
-          selectedCustomerId = null;
-          try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
-          saveState();
-          renderSettings();
-          renderHome();
-          showToast('顧客・予約・売上を 0件 にリセットしました！', true);
-        }
-      );
+      openConfirmModal('サンプルを消して空で開始',
+        '顧客・予約・売上・明細・下書きをすべて削除しますか？ メニュー・税率・世界観設定は残ります。',
+        () => replaceRecords({ ...state, customers:[], reservations:[], visits:[], visit_items:[], visit_products:[],
+          settings: { ...state.settings, last_backup_at:'' } }, null, '顧客・予約・売上をリセットしました'));
     }
 
     function confirmResetSampleData() {
-      openConfirmModal('サンプルデータにリセット', '現在のデータをすべて消去し、初期サンプルデータに戻しますか？この操作は元に戻せません。', () => {
-        state = createInitialData(); selectedCustomerId = null; saveState(); renderSettings(); renderHome(); showToast('サンプルデータに戻しました');
-      });
+      openConfirmModal('サンプルデータに戻す','現在のデータと下書きを消去し、サンプルに戻しますか？',
+        () => replaceRecords(migrateState(createInitialData()),null,'サンプルデータに戻しました'));
     }
 
-    function openModal(id) { document.getElementById(id).classList.remove('hidden'); lucide.createIcons(); }
+    const initialForms = new Map();
+    function formSnapshot(id) {
+      const fields = [...byId(id).querySelectorAll('input,select,textarea')].filter(el => el.id !== 'draft-list').map(el => el.type === 'checkbox' ? el.checked : el.value);
+      if (id === 'modal-reservation') fields.push(resFormBookingType,resFormMenus);
+      if (id === 'modal-sale') fields.push(saleFormBookingType,saleFormTaxInputMode,saleFormMenus,saleFormProducts);
+      return JSON.stringify(fields);
+    }
+    function requestClose(id) {
+      const leave = () => {
+        if (id === 'modal-customer') quickCustomerReturnToSale = quickCustomerReturnToRes = false;
+        closeModal(id);
+      };
+      if (initialForms.get(id) === formSnapshot(id)) { leave(); return; }
+      const saved = id === 'modal-sale' && !byId('sf-id').value && !draftFailed && !invalidDraft;
+      openConfirmModal('入力画面を閉じる',saved ? '会計は未確定です。下書きを残して閉じますか？' : '未保存の変更を破棄して閉じますか？', leave);
+    }
+    function openModal(id) {
+      const modal = byId(id);
+      modal.classList.remove('hidden');
+      modal.firstElementChild.scrollTop = 0;
+      initialForms.set(id,formSnapshot(id));
+      window.lucide?.createIcons();
+    }
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
     let confirmCallback = null;
@@ -3920,8 +4508,11 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      loadWorldConfig();
-      loadState();
+      byId('confirm-ok-btn').addEventListener('click', () => {
+        closeModal('modal-confirm');
+        if (confirmCallback) { const cb = confirmCallback; confirmCallback = null; cb(); }
+      });
+      if (!loadState()) return;
 
       const now = getJSTNow();
       const todayYMD = formatDateYMD(now);
@@ -3939,11 +4530,11 @@
       document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.nav)));
       document.getElementById('cust-name-input').addEventListener('input', renderCustomers);
       document.getElementById('cust-sort-select').addEventListener('change', renderCustomers);
-      document.getElementById('confirm-ok-btn').addEventListener('click', () => {
-        closeModal('modal-confirm');
-        if (confirmCallback) { const cb = confirmCallback; confirmCallback = null; cb(); }
+      setInterval(() => { if (currentTab === 'reservations') updateTimeMarker(); },30000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && currentTab === 'reservations') updateTimeMarker();
+        if (!document.hidden && currentTab === 'home') renderHome();
       });
-
       attachDailySwipe();
       switchTab('home');
     });
