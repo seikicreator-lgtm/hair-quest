@@ -172,7 +172,7 @@
       <div class="min-w-0 flex-1">
         <img id="sidebar-logo-img" src="" alt="メインロゴ" class="hidden max-h-9 max-w-full object-contain mb-0.5" />
         <h1 id="sidebar-salon-name" class="font-pixel text-lg text-amber-400 leading-tight truncate">HAIR QUEST</h1>
-        <p class="text-[11px] text-slate-400">異世界美容師ギルド <span class="text-amber-400/80 font-pixel">v1.11</span></p>
+        <p class="text-[11px] text-slate-400">異世界美容師ギルド <span class="text-amber-400/80 font-pixel">v1.16</span></p>
       </div>
     </div>
 
@@ -248,15 +248,9 @@
               </div>
             </div>
           </div>
-          <div class="flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 border-slate-700 pt-2 sm:pt-0 gap-2">
-            <div class="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded p-0.5">
-              <button onclick="setTaxDisplayMode('inclusive')" class="tax-mode-inc px-2.5 py-1 rounded text-xs font-bold">税込表示</button>
-              <button onclick="setTaxDisplayMode('exclusive')" class="tax-mode-exc px-2.5 py-1 rounded text-xs font-bold">税別表示</button>
-            </div>
-            <div class="text-right">
-              <div class="text-[10px] text-slate-400 font-pixel">累計獲得ゴールド（ゲーム指標）</div>
-              <div class="font-pixel text-base sm:text-lg text-amber-400 tabular-nums" id="home-total-gold">0 G</div>
-            </div>
+          <div class="w-full sm:w-auto sm:min-w-[235px] bg-[#0b1120] border-2 border-amber-500/45 rounded px-3.5 py-2.5 flex flex-col items-center sm:items-end justify-center gap-1 shrink-0">
+            <div class="text-xs sm:text-sm text-amber-200/90 font-pixel tracking-wider whitespace-nowrap">累計獲得ゴールド（税抜）</div>
+            <div class="font-pixel text-[clamp(1.5rem,6.5vw,2rem)] sm:text-3xl leading-none text-amber-400 tabular-nums whitespace-nowrap" id="home-total-gold">0 G</div>
           </div>
         </div>
 
@@ -579,9 +573,9 @@
             <p class="text-xs text-slate-400">DAILY RECORD（日別売上）はスワイプ・矢印・カレンダーで自由に日付移動できます</p>
           </div>
           <div class="flex items-center gap-2">
-            <div class="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded p-0.5">
-              <button onclick="setTaxDisplayMode('inclusive')" class="tax-mode-inc px-2.5 py-1 rounded text-xs font-bold">税込表示</button>
-              <button onclick="setTaxDisplayMode('exclusive')" class="tax-mode-exc px-2.5 py-1 rounded text-xs font-bold">税別表示</button>
+            <div class="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded p-0.5 shrink-0">
+              <button type="button" onclick="setTaxDisplayMode('inclusive')" class="tax-mode-inc px-2.5 py-1.5 rounded text-xs font-bold whitespace-nowrap cursor-pointer select-none touch-manipulation">税込表示</button>
+              <button type="button" onclick="setTaxDisplayMode('exclusive')" class="tax-mode-exc px-2.5 py-1.5 rounded text-xs font-bold whitespace-nowrap cursor-pointer select-none touch-manipulation">税別表示</button>
             </div>
             <button onclick="openSaleFormModal()" class="rpg-btn-gold py-2 px-4 rounded text-sm flex items-center justify-center gap-1.5 shrink-0">
               <i data-lucide="plus-circle" class="w-4 h-4"></i>
@@ -623,11 +617,11 @@
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               <div class="bg-[#0f172a] border border-amber-500/40 rounded p-3">
-                <div class="text-xs text-slate-400">本日の売上（税込）</div>
+                <div class="text-xs text-slate-400">本日の売上（<span class="tax-mode-label">税込</span>）</div>
                 <div id="daily-total-inc" class="text-xl font-black text-amber-400 tabular-nums mt-0.5">¥0</div>
               </div>
               <div class="bg-[#0f172a] border border-slate-700 rounded p-3">
-                <div class="text-xs text-slate-400">本日の売上（税抜）</div>
+                <div class="text-xs text-slate-400">客単価（<span class="tax-mode-label">税込</span>）</div>
                 <div id="daily-total-exc" class="text-lg font-bold text-white tabular-nums mt-0.5">¥0</div>
               </div>
               <div class="bg-[#0f172a] border border-slate-700 rounded p-3">
@@ -662,9 +656,9 @@
               </h2>
               <span class="text-xs text-slate-400" id="analytics-period-label">集計期間: -</span>
             </div>
-            <div class="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded p-0.5 self-start">
-              <button onclick="setTaxDisplayMode('inclusive')" class="tax-mode-inc px-2.5 py-1 rounded text-xs font-bold">税込表示</button>
-              <button onclick="setTaxDisplayMode('exclusive')" class="tax-mode-exc px-2.5 py-1 rounded text-xs font-bold">税別表示</button>
+            <div class="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded p-0.5 self-start shrink-0">
+              <button type="button" onclick="setTaxDisplayMode('inclusive')" class="tax-mode-inc px-2.5 py-1.5 rounded text-xs font-bold whitespace-nowrap cursor-pointer select-none touch-manipulation">税込表示</button>
+              <button type="button" onclick="setTaxDisplayMode('exclusive')" class="tax-mode-exc px-2.5 py-1.5 rounded text-xs font-bold whitespace-nowrap cursor-pointer select-none touch-manipulation">税別表示</button>
             </div>
           </div>
 
@@ -778,7 +772,7 @@
         <!-- WORLD CONFIG -->
         <div class="rpg-window-gold p-4 space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
-            <h3 class="font-pixel text-base text-amber-400">WORLD CONFIG（見た目カスタマイズ） <span class="text-xs text-slate-400 font-normal">v1.11</span></h3>
+            <h3 class="font-pixel text-base text-amber-400">WORLD CONFIG（見た目カスタマイズ） <span class="text-xs text-slate-400 font-normal">v1.16</span></h3>
             <span class="text-[11px] text-slate-400">※ 設定変更は顧客・売上データに影響しません</span>
           </div>
 
@@ -1174,15 +1168,9 @@
           <label class="block text-xs font-bold text-stone-700 mb-1">お名前 <span class="text-rose-600">*必須</span></label>
           <input id="cf-name" type="text" placeholder="例：田中 美咲" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded" />
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-xs font-bold text-stone-700 mb-1">ふりがな（検索用）</label>
-            <input id="cf-furigana" type="text" placeholder="例：たなか みさき" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-stone-700 mb-1">初回来店日</label>
-            <input id="cf-first-date" type="date" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded" />
-          </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">ふりがな（検索用）</label>
+          <input id="cf-furigana" type="text" placeholder="例：たなか みさき" class="w-full px-3 py-2 bg-white border-2 border-[#8c7355] rounded" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
@@ -1969,6 +1957,7 @@
       saveState();
       syncTaxDisplayUI();
       if (currentTab === 'home') renderHome();
+      if (currentTab === 'customers') renderCustomers();
       if (currentTab === 'sales') renderSalesList();
       if (currentTab === 'analytics') renderAnalytics();
       if (currentTab === 'settings') renderSettings();
@@ -1977,10 +1966,10 @@
     function syncTaxDisplayUI() {
       const isInc = state.settings.tax_display_mode !== 'exclusive';
       document.querySelectorAll('.tax-mode-inc').forEach(b => {
-        b.className = isInc ? 'tax-mode-inc px-2.5 py-1 rounded text-xs font-bold bg-amber-400 text-[#1e140c]' : 'tax-mode-inc px-2.5 py-1 rounded text-xs font-bold text-slate-300 hover:text-white';
+        b.className = isInc ? 'tax-mode-inc px-2.5 py-1.5 rounded text-xs font-bold whitespace-nowrap cursor-pointer select-none touch-manipulation bg-amber-400 text-[#1e140c]' : 'tax-mode-inc px-2.5 py-1.5 rounded text-xs font-bold whitespace-nowrap cursor-pointer select-none touch-manipulation text-slate-300 hover:text-white';
       });
       document.querySelectorAll('.tax-mode-exc').forEach(b => {
-        b.className = !isInc ? 'tax-mode-exc px-2.5 py-1 rounded text-xs font-bold bg-amber-400 text-[#1e140c]' : 'tax-mode-exc px-2.5 py-1 rounded text-xs font-bold text-slate-300 hover:text-white';
+        b.className = !isInc ? 'tax-mode-exc px-2.5 py-1.5 rounded text-xs font-bold whitespace-nowrap cursor-pointer select-none touch-manipulation bg-amber-400 text-[#1e140c]' : 'tax-mode-exc px-2.5 py-1.5 rounded text-xs font-bold whitespace-nowrap cursor-pointer select-none touch-manipulation text-slate-300 hover:text-white';
       });
       document.querySelectorAll('.tax-mode-label').forEach(el => { el.textContent = isInc ? '税込' : '税別'; });
     }
@@ -2131,6 +2120,13 @@
     function getActiveVisits() { return state.visits.filter(v => !v.is_cancelled); }
 
     function recomputeCustomerTypesFor(customerId) {
+      const targetCust = state.customers.find(c => c.id === customerId);
+      if (targetCust) {
+        const activeAsc = state.visits
+          .filter(v => !v.is_cancelled && v.customer_id === customerId)
+          .sort((a, b) => a.visit_date.localeCompare(b.visit_date));
+        targetCust.first_visit_date = activeAsc.length > 0 ? activeAsc[0].visit_date.slice(0, 10) : '';
+      }
       const custVisits = state.visits.filter(v => v.customer_id === customerId && !v.is_cancelled).sort((a, b) => a.visit_date.localeCompare(b.visit_date));
       custVisits.forEach((v, idx) => { v.customer_type = idx === 0 ? '新規' : 'リピーター'; });
     }
@@ -2146,10 +2142,11 @@
       const totalSpent = cVisits.reduce((s, v) => s + getVisitDisplayAmount(v), 0);
       const count = cVisits.length;
       const lastVisitDate = count > 0 ? cVisits[0].visit_date.slice(0, 10) : null;
+      const firstVisitDate = count > 0 ? cVisits[count - 1].visit_date.slice(0, 10) : null;
       const avgSpend = count > 0 ? Math.round(totalSpent / count) : 0;
       const latestNextMemo = cVisits.find(v => v.next_visit_memo && v.next_visit_memo.trim())?.next_visit_memo || '';
       const reservations = (state.reservations || []).filter(r => r.customer_id === customerId).sort((a, b) => (b.reservation_date + b.start_time).localeCompare(a.reservation_date + a.start_time));
-      return { visits: cVisits, reservations, count, totalSpent, lastVisitDate, avgSpend, latestNextMemo, isRepeater: count >= 2 };
+      return { visits: cVisits, reservations, count, totalSpent, lastVisitDate, firstVisitDate, avgSpend, latestNextMemo, isRepeater: count >= 2 };
     }
 
     function getPeriodBounds(periodKey, customStart, customEnd) {
@@ -2273,7 +2270,7 @@
       const monthEnd = formatDateYMD(new Date(now.getFullYear(), now.getMonth() + 1, 0));
       const mStats = calcAnalytics(monthStart, monthEnd);
 
-      const totalGold = activeVisits.reduce((s, v) => s + v.total_amount, 0);
+      const totalGold = activeVisits.reduce((s, v) => s + (v.tax_exclusive_amount != null ? v.tax_exclusive_amount : Math.floor((v.total_amount || 0) / 1.1)), 0);
       let exp = activeVisits.length * 100 + state.customers.length * 50 + (state.reservations || []).length * 20;
       if (mStats.totalSales >= state.settings.monthly_goal) exp += 300;
       const level = Math.floor(Math.sqrt(exp / 100)) + 1;
@@ -2588,7 +2585,7 @@
     function populateReservationCustomerSelect(selectedId = '') {
       const sel = document.getElementById('rf-customer');
       const sorted = [...state.customers].sort((a, b) => (a.furigana || a.name).localeCompare(b.furigana || b.name, 'ja'));
-      sel.innerHTML = `<option value="">-- お客様を選択 --</option>` + sorted.map(c => `<option value="${c.id}" ${c.id === selectedId ? 'selected' : ''}>${escapeHtml(c.name)}${c.furigana ? ` (${escapeHtml(c.furigana)})` : ''}</option>`).join('');
+      sel.innerHTML = `<option value="">-- お客様を選択 --</option>` + sorted.map(c => `<option value="${c.id}" ${c.id === selectedId ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
     }
 
     function openQuickCustomerFromReservation() { quickCustomerReturnToRes = true; openCustomerModal(null); }
@@ -3017,7 +3014,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-[#d6c7b2] pb-3">
           <div>
             <div class="flex items-center gap-2 flex-wrap"><h3 class="font-pixel text-xl text-[#2a2018]">${escapeHtml(cust.name)}</h3><span class="text-xs text-stone-500">${escapeHtml(cust.furigana || '')}</span><span class="px-2 py-0.5 rounded text-xs font-bold ${stats.count <= 1 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">${stats.count <= 1 ? '新規' : 'リピーター'}</span></div>
-            <div class="text-xs text-stone-500 mt-1 flex flex-wrap gap-3">${cust.phone ? `<span>TEL: ${escapeHtml(cust.phone)}</span>` : ''}${cust.email ? `<span>Mail: ${escapeHtml(cust.email)}</span>` : ''}<span>初回来店: ${cust.first_visit_date || '-'}</span></div>
+            <div class="text-xs text-stone-500 mt-1 flex flex-wrap gap-3">${cust.phone ? `<span>TEL: ${escapeHtml(cust.phone)}</span>` : ''}${cust.email ? `<span>Mail: ${escapeHtml(cust.email)}</span>` : ''}<span>初回来店日: ${stats.firstVisitDate || '未登録'}</span></div>
           </div>
           <div class="flex flex-wrap gap-1.5">
             <button onclick="openReservationModal(null, null, '${cust.id}')" class="px-3 py-1.5 rounded bg-sky-600 text-white text-xs font-bold">＋ 予約を登録</button>
@@ -3036,7 +3033,7 @@
         ${cust.caution_memo ? `<div class="bg-rose-50 border-2 border-rose-400 rounded p-3"><div class="text-xs font-bold text-rose-700 mb-0.5">アレルギー・注意事項</div><p class="text-sm text-rose-900">${escapeHtml(cust.caution_memo)}</p></div>` : ''}
         <div class="bg-white border border-[#d6c7b2] rounded p-3"><div class="text-xs font-bold text-stone-600 mb-1">顧客情報・髪質・施術メモ</div><p class="text-sm text-[#2a2018] whitespace-pre-wrap">${escapeHtml(cust.customer_memo || '（メモなし）')}</p></div>
         <div class="space-y-1.5"><h4 class="font-pixel text-sm text-[#2a2018]">予約履歴（${stats.reservations.length}件）</h4>${stats.reservations.length === 0 ? `<p class="text-xs text-stone-500">予約履歴はありません。</p>` : stats.reservations.map(r => { const st = STATUS_STYLES[r.reservation_status] || STATUS_STYLES['予約確定']; return `<div onclick="openReservationDetailModal('${r.id}')" class="p-2 bg-white border border-[#d6c7b2] rounded flex items-center justify-between gap-2 text-xs cursor-pointer hover:border-sky-500"><div><span class="font-bold">${r.reservation_date} ${r.start_time}</span><span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold ${st.badge}">${r.reservation_status}</span><span class="ml-1.5 text-stone-600">${escapeHtml((r.menu_names_snapshot || []).join('・'))}</span></div><span class="font-bold tabular-nums">${yen(r.planned_amount)}</span></div>`; }).join('')}</div>
-        <div class="space-y-2"><h4 class="font-pixel text-sm text-[#2a2018]">来店・売上履歴（${stats.visits.length}件）</h4>${stats.visits.length === 0 ? `<p class="text-xs text-stone-500">まだ来店履歴がありません。</p>` : stats.visits.map(v => { const items = state.visit_items.filter(it => it.visit_id === v.id).map(it => it.menu_name_snapshot).join('・'); return `<div onclick="openSaleDetailModal('${v.id}')" class="p-3 bg-white border-2 border-[#d6c7b2] hover:border-amber-600 rounded cursor-pointer space-y-1"><div class="flex items-center justify-between gap-2 flex-wrap"><div class="flex items-center gap-1.5 flex-wrap"><span class="font-bold text-sm text-[#2a2018]">${v.visit_date.replace('T', ' ')}</span><span class="text-[10px] px-1.5 py-0.5 rounded font-bold ${v.booking_type === '指名' ? 'bg-indigo-100 text-indigo-800' : 'bg-stone-200 text-stone-700'}">${v.booking_type}</span><span class="text-[10px] px-1.5 py-0.5 rounded font-bold ${v.customer_type === '新規' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">${v.customer_type}</span></div><div class="text-right tabular-nums"><div class="font-bold text-sm text-[#2a2018]">税込 ${yen(v.tax_inclusive_amount ?? v.total_amount)}</div><div class="text-[10px] text-stone-500">税別 ${yen(v.tax_exclusive_amount)} / 税 ${yen(v.tax_amount)} (${v.tax_rate || 10}%)</div></div></div><div class="text-xs font-medium text-amber-900">${escapeHtml(items || '店販のみ')}</div>${v.treatment_memo ? `<div class="text-xs text-stone-600">${escapeHtml(v.treatment_memo)}</div>` : ''}</div>`; }).join('')}</div>`;
+        <div class="space-y-2"><h4 class="font-pixel text-sm text-[#2a2018]">来店・売上履歴（${stats.visits.length}件）</h4>${stats.visits.length === 0 ? `<p class="text-xs text-stone-500">まだ来店履歴がありません。</p>` : stats.visits.map(v => { const items = state.visit_items.filter(it => it.visit_id === v.id).map(it => it.menu_name_snapshot).join('・'); return `<div onclick="openSaleDetailModal('${v.id}')" class="p-3 bg-white border-2 border-[#d6c7b2] hover:border-amber-600 rounded cursor-pointer space-y-1"><div class="flex items-center justify-between gap-2 flex-wrap"><div class="flex items-center gap-1.5 flex-wrap"><span class="font-bold text-sm text-[#2a2018]">${v.visit_date.replace('T', ' ')}</span><span class="text-[10px] px-1.5 py-0.5 rounded font-bold ${v.booking_type === '指名' ? 'bg-indigo-100 text-indigo-800' : 'bg-stone-200 text-stone-700'}">${v.booking_type}</span><span class="text-[10px] px-1.5 py-0.5 rounded font-bold ${v.customer_type === '新規' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">${v.customer_type}</span></div><div class="text-right tabular-nums"><div class="font-bold text-sm text-[#2a2018]">${state.settings.tax_display_mode === 'exclusive' ? '税別' : '税込'} ${yen(getVisitDisplayAmount(v))}</div><div class="text-[10px] text-stone-500">${state.settings.tax_display_mode === 'exclusive' ? `税込 ${yen(v.tax_inclusive_amount ?? v.total_amount)}` : `税別 ${yen(v.tax_exclusive_amount)}`} / 税 ${yen(v.tax_amount)} (${v.tax_rate || 10}%)</div></div></div><div class="text-xs font-medium text-amber-900">${escapeHtml(items || '店販のみ')}</div>${v.treatment_memo ? `<div class="text-xs text-stone-600">${escapeHtml(v.treatment_memo)}</div>` : ''}</div>`; }).join('')}</div>`;
       lucide.createIcons();
     }
 
@@ -3046,7 +3043,6 @@
       document.getElementById('cf-id').value = cust ? cust.id : '';
       document.getElementById('cf-name').value = cust ? cust.name : '';
       document.getElementById('cf-furigana').value = cust ? (cust.furigana || '') : '';
-      document.getElementById('cf-first-date').value = cust ? (cust.first_visit_date || '') : formatDateYMD(getJSTNow());
       document.getElementById('cf-phone').value = cust ? (cust.phone || '') : '';
       document.getElementById('cf-email').value = cust ? (cust.email || '') : '';
       document.getElementById('cf-caution').value = cust ? (cust.caution_memo || '') : '';
@@ -3065,7 +3061,8 @@
       const name = document.getElementById('cf-name').value.trim();
       if (!name) { showToast('お名前を入力してください'); return; }
       const nowIso = formatDateTimeLocal(getJSTNow());
-      const payload = { name, furigana: document.getElementById('cf-furigana').value.trim(), first_visit_date: document.getElementById('cf-first-date').value || formatDateYMD(getJSTNow()), phone: document.getElementById('cf-phone').value.trim(), email: document.getElementById('cf-email').value.trim(), caution_memo: document.getElementById('cf-caution').value.trim(), customer_memo: document.getElementById('cf-memo').value.trim(), updated_at: nowIso };
+      const existingCust = id ? state.customers.find(c => c.id === id) : null;
+      const payload = { name, furigana: document.getElementById('cf-furigana').value.trim(), first_visit_date: existingCust ? (existingCust.first_visit_date || '') : '', phone: document.getElementById('cf-phone').value.trim(), email: document.getElementById('cf-email').value.trim(), caution_memo: document.getElementById('cf-caution').value.trim(), customer_memo: document.getElementById('cf-memo').value.trim(), updated_at: nowIso };
       let savedId = id;
       if (id) { const idx = state.customers.findIndex(c => c.id === id); if (idx !== -1) state.customers[idx] = { ...state.customers[idx], ...payload }; }
       else { savedId = uuid(); state.customers.unshift({ id: savedId, ...payload, created_at: nowIso }); }
@@ -3179,8 +3176,8 @@
         visits = visits.filter(v => v.visit_date.slice(0, 10) === targetDay);
         const dailyStats = calcAnalytics(targetDay, targetDay);
         document.getElementById('daily-date-title').textContent = formatJPDate(targetDay);
-        document.getElementById('daily-total-inc').textContent = yen(dailyStats.totalInc);
-        document.getElementById('daily-total-exc').textContent = yen(dailyStats.totalExc);
+        document.getElementById('daily-total-inc').textContent = yen(dailyStats.totalSales);
+        document.getElementById('daily-total-exc').textContent = yen(dailyStats.avgSpend);
         document.getElementById('daily-unique-cust').textContent = `${dailyStats.uniqueCustomers}人`;
         document.getElementById('daily-visit-count').textContent = `${dailyStats.visitCount}件`;
 
@@ -3213,16 +3210,23 @@
 
       visits.sort((a, b) => b.visit_date.localeCompare(a.visit_date));
 
+      const isExc = state.settings.tax_display_mode === 'exclusive';
+      const modeLabel = isExc ? '税別' : '税込';
       const totalInc = visits.reduce((s, v) => s + (v.tax_inclusive_amount ?? v.total_amount), 0);
       const totalExc = visits.reduce((s, v) => s + (v.tax_exclusive_amount ?? Math.floor(v.total_amount / 1.1)), 0);
       const totalTax = visits.reduce((s, v) => s + (v.tax_amount ?? 0), 0);
-      const dispTotal = state.settings.tax_display_mode === 'exclusive' ? totalExc : totalInc;
+      const dispTotal = isExc ? totalExc : totalInc;
+      const techDisp = visits.reduce((s, v) => {
+        const ratio = (isExc && v.tax_inclusive_amount > 0) ? (v.tax_exclusive_amount / v.tax_inclusive_amount) : 1;
+        return s + Math.round((v.technical_total || 0) * ratio);
+      }, 0);
+      const prodDisp = Math.max(0, dispTotal - techDisp);
 
       document.getElementById('sales-summary-strip').innerHTML = `
-        <div><div class="text-[11px] text-stone-500">合計 (${visits.length}件・${state.settings.tax_display_mode === 'exclusive' ? '税別' : '税込'})</div><div class="font-bold text-sm sm:text-base tabular-nums">${yen(dispTotal)}</div></div>
-        <div><div class="text-[11px] text-stone-500">税別売上</div><div class="font-bold text-sm sm:text-base tabular-nums">${yen(totalExc)}</div></div>
+        <div><div class="text-[11px] text-stone-500">合計 (${visits.length}件・${modeLabel})</div><div class="font-bold text-sm sm:text-base tabular-nums">${yen(dispTotal)}</div></div>
+        <div><div class="text-[11px] text-stone-500">技術売上 (${modeLabel})</div><div class="font-bold text-sm sm:text-base tabular-nums">${yen(techDisp)}</div></div>
+        <div><div class="text-[11px] text-stone-500">店販売上 (${modeLabel})</div><div class="font-bold text-sm sm:text-base tabular-nums">${yen(prodDisp)}</div></div>
         <div><div class="text-[11px] text-stone-500">消費税額</div><div class="font-bold text-sm sm:text-base tabular-nums text-emerald-800">${yen(totalTax)}</div></div>
-        <div><div class="text-[11px] text-stone-500">税込売上</div><div class="font-bold text-sm sm:text-base tabular-nums">${yen(totalInc)}</div></div>
       `;
 
       const container = document.getElementById('sales-list-container');
@@ -3254,7 +3258,7 @@
             </div>
             <div class="text-right shrink-0">
               <div class="font-bold text-base text-[#2a2018] tabular-nums">${yen(getVisitDisplayAmount(v))}</div>
-              <div class="text-[10px] text-stone-400 tabular-nums">税${v.tax_rate || 10}% (${yen(v.tax_amount)})</div>
+              <div class="text-[10px] text-stone-400 tabular-nums">${modeLabel} / 税${v.tax_rate || 10}% (${yen(v.tax_amount)})</div>
             </div>
           </div>
         `;
@@ -3266,7 +3270,7 @@
     function populateSaleCustomerSelect(selectedId = '') {
       const sel = document.getElementById('sf-customer');
       const sorted = [...state.customers].sort((a, b) => (a.furigana || a.name).localeCompare(b.furigana || b.name, 'ja'));
-      sel.innerHTML = `<option value="">-- お客様を選択 --</option>` + sorted.map(c => `<option value="${c.id}" ${c.id === selectedId ? 'selected' : ''}>${escapeHtml(c.name)}${c.furigana ? ` (${escapeHtml(c.furigana)})` : ''}</option>`).join('');
+      sel.innerHTML = `<option value="">-- お客様を選択 --</option>` + sorted.map(c => `<option value="${c.id}" ${c.id === selectedId ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
     }
 
     function openQuickCustomerFromSale() { quickCustomerReturnToSale = true; openCustomerModal(null); }
@@ -3287,10 +3291,7 @@
         linkBanner.classList.remove('hidden');
       } else { linkBanner.classList.add('hidden'); }
 
-      document.getElementById('sf-menu-chips').innerHTML = state.menus
-        .filter(m => m.is_active)
-        .sort((a, b) => (b.is_favorite ? 1 : 0) - (a.is_favorite ? 1 : 0) || a.display_order - b.display_order)
-        .map(m => `<button type="button" onclick="addMenuToSale('${m.id}')" class="px-2.5 py-1 rounded bg-white border border-[#8c7355] hover:bg-amber-100 text-xs font-bold text-[#2a2018]">${m.is_favorite ? '★ ' : '＋ '}${escapeHtml(m.name)} (${yen(m.default_price)})</button>`).join('');
+      renderSaleMenuChips();
 
       document.getElementById('sf-product-picker').innerHTML = `<option value="">＋ 店販を追加...</option>` +
         state.products.filter(p => p.is_active).map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${yen(p.default_price)})</option>`).join('');
@@ -3322,9 +3323,14 @@
         document.getElementById('sf-adjustment').value = 0; document.getElementById('sf-payment').value = '現金';
         document.getElementById('sf-treatment-memo').value = fromReservation.memo || ''; document.getElementById('sf-next-memo').value = '';
       } else {
+        let effectivePresetDate = presetDateYMD;
+        if (!effectivePresetDate && currentTab === 'sales' && salesViewMode === 'day') {
+          effectivePresetDate = document.getElementById('sales-filter-day').value || '';
+        }
+        const nowTimePart = formatDateTimeLocal(getJSTNow()).slice(11, 16);
         let draft = null;
         try { const raw = localStorage.getItem(DRAFT_KEY); if (raw) draft = JSON.parse(raw); } catch (e) {}
-        if (draft && !presetCustomerId && !presetDateYMD) {
+        if (draft && !presetCustomerId && !effectivePresetDate) {
           document.getElementById('sf-date').value = draft.visit_date || formatDateTimeLocal(getJSTNow());
           populateSaleCustomerSelect(draft.customer_id || '');
           saleFormBookingType = draft.booking_type || '指名';
@@ -3334,7 +3340,7 @@
           document.getElementById('sf-adjustment').value = draft.adjustment || 0; document.getElementById('sf-payment').value = draft.payment || '現金';
           document.getElementById('sf-treatment-memo').value = draft.treatment_memo || ''; document.getElementById('sf-next-memo').value = draft.next_memo || '';
         } else {
-          document.getElementById('sf-date').value = presetDateYMD ? `${presetDateYMD}T10:00` : formatDateTimeLocal(getJSTNow());
+          document.getElementById('sf-date').value = effectivePresetDate ? `${effectivePresetDate}T${nowTimePart}` : formatDateTimeLocal(getJSTNow());
           populateSaleCustomerSelect(presetCustomerId || '');
           saleFormBookingType = '指名'; saleFormTaxInputMode = state.settings.default_tax_input_mode || 'inclusive';
           saleFormMenus = []; saleFormProducts = [];
@@ -3345,7 +3351,7 @@
       }
 
       setSaleBookingType(saleFormBookingType); setSaleTaxInputMode(saleFormTaxInputMode);
-      onSaleCustomerSelected(); renderSaleSelectedItems(); recalcSaleTotals();
+      onSaleCustomerSelected(); renderSaleMenuChips(); renderSaleSelectedItems(); recalcSaleTotals();
       openModal('modal-sale');
     }
 
@@ -3384,10 +3390,31 @@
       saveSaleDraft();
     }
 
+    function renderSaleMenuChips() {
+      const box = document.getElementById('sf-menu-chips');
+      if (!box) return;
+      box.innerHTML = state.menus
+        .filter(m => m.is_active)
+        .sort((a, b) => (b.is_favorite ? 1 : 0) - (a.is_favorite ? 1 : 0) || a.display_order - b.display_order)
+        .map(m => {
+          const cnt = saleFormMenus.filter(x => x.menu_id === m.id).length;
+          const activeCls = cnt > 0
+            ? 'bg-amber-400 border-amber-700 text-[#1e140c] shadow-sm ring-2 ring-amber-500/40'
+            : 'bg-white border-[#8c7355] hover:bg-amber-100 text-[#2a2018]';
+          const badge = cnt > 0 ? `<span class="ml-1 px-1 rounded bg-[#2a2018] text-amber-300 text-[10px]">${cnt > 1 ? `✓×${cnt}` : '✓'}</span>` : '';
+          return `<button type="button" onclick="addMenuToSale('${m.id}')" class="px-2.5 py-1 rounded border text-xs font-bold transition-colors ${activeCls}">${m.is_favorite ? '★ ' : '＋ '}${escapeHtml(m.name)} (${yen(m.default_price)})${badge}</button>`;
+        }).join('');
+    }
+
     function addMenuToSale(menuId) {
       const m = state.menus.find(x => x.id === menuId); if (!m) return;
-      saleFormMenus.push({ menu_id: m.id, name: m.name, category: m.category, unit_price: m.default_price, quantity: 1 });
-      playRetroSound('tap'); renderSaleSelectedItems(); recalcSaleTotals();
+      const isSelected = saleFormMenus.some(x => x.menu_id === menuId);
+      if (isSelected) {
+        saleFormMenus = saleFormMenus.filter(x => x.menu_id !== menuId);
+      } else {
+        saleFormMenus.push({ menu_id: m.id, name: m.name, category: m.category, unit_price: m.default_price, quantity: 1 });
+      }
+      playRetroSound('tap'); renderSaleMenuChips(); renderSaleSelectedItems(); recalcSaleTotals();
     }
 
     function addProductToSale(productId) {
@@ -3397,7 +3424,7 @@
       playRetroSound('tap'); renderSaleSelectedItems(); recalcSaleTotals();
     }
 
-    function removeSaleMenu(idx) { saleFormMenus.splice(idx, 1); renderSaleSelectedItems(); recalcSaleTotals(); }
+    function removeSaleMenu(idx) { saleFormMenus.splice(idx, 1); renderSaleMenuChips(); renderSaleSelectedItems(); recalcSaleTotals(); }
     function removeSaleProduct(idx) { saleFormProducts.splice(idx, 1); renderSaleSelectedItems(); recalcSaleTotals(); }
 
     function renderSaleSelectedItems() {
@@ -3798,7 +3825,7 @@
 
     function exportCustomersCSV() {
       const header = ['顧客ID', '名前', 'ふりがな', '電話番号', 'メール', '初回来店日', '最終来店日', '来店回数', '累計金額', '注意事項', '顧客メモ'];
-      const rows = state.customers.map(c => { const st = getCustomerStats(c.id); return [c.id, c.name, c.furigana, c.phone, c.email, c.first_visit_date, st.lastVisitDate || '', st.count, st.totalSpent, c.caution_memo, c.customer_memo].map(csvCell).join(','); });
+      const rows = state.customers.map(c => { const st = getCustomerStats(c.id); return [c.id, c.name, c.furigana, c.phone, c.email, st.firstVisitDate || '未登録', st.lastVisitDate || '', st.count, st.totalSpent, c.caution_memo, c.customer_memo].map(csvCell).join(','); });
       downloadBlob('\uFEFF' + [header.join(','), ...rows].join('\n'), `hair_quest_customers_${formatDateYMD(getJSTNow())}.csv`, 'text/csv;charset=utf-8;');
       showToast('顧客CSVを出力しました');
     }
